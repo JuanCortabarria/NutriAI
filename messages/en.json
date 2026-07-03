@@ -1,0 +1,62 @@
+{
+  "app": {
+    "name": "Nutri AI",
+    "tagline": "Your weekly meal plan, made with AI"
+  },
+  "common": {
+    "languageName": "English",
+    "otherLanguageName": "Español",
+    "loading": "Loading…",
+    "comingSoon": "Coming soon. This screen is built in a later phase.",
+    "back": "Back"
+  },
+  "nav": {
+    "plan": "Plan",
+    "groceries": "Groceries",
+    "checkin": "Check-in",
+    "profile": "Profile"
+  },
+  "auth": {
+    "promise": "Simple, tasty, budget-friendly meal plans for your week.",
+    "continueWithGoogle": "Continue with Google",
+    "or": "or",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@email.com",
+    "sendMagicLink": "Send magic link",
+    "sending": "Sending…",
+    "magicLinkSent": "We sent you a sign-in link. Check your inbox.",
+    "magicLinkError": "We couldn't send the link. Please try again.",
+    "googleError": "We couldn't sign you in with Google. Please try again.",
+    "invalidEmail": "Enter a valid email.",
+    "notConfigured": "Authentication isn't configured yet (Supabase keys are missing).",
+    "legalBefore": "By continuing you agree to our ",
+    "termsLink": "Terms",
+    "legalAnd": " and ",
+    "privacyLink": "Privacy",
+    "signOut": "Sign out"
+  },
+  "plan": {
+    "title": "Your plan",
+    "signedInAs": "Signed in as {email}",
+    "scaffoldNote": "Screen under construction — plan generation arrives in a later phase."
+  },
+  "onboarding": {
+    "title": "Let's set up your profile"
+  },
+  "recipe": {
+    "title": "Recipe"
+  },
+  "groceries": {
+    "title": "Grocery list"
+  },
+  "checkin": {
+    "title": "Weekly check-in"
+  },
+  "profile": {
+    "title": "Profile"
+  },
+  "legal": {
+    "title": "Terms & privacy"
+  },
+  "disclaimer": "Nutri AI generates AI suggestions and does not replace a health professional. Nutritional values are estimates."
+}

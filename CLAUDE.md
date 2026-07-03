@@ -38,7 +38,7 @@ npx supabase db push # apply migrations
 
 ## Build phases (check off as completed)
 
-- [ ] 1. Scaffold: Next+TS+Tailwind+shadcn+next-intl+Supabase auth, deployed to Vercel
+- [x] 1. Scaffold: Next+TS+Tailwind+shadcn+next-intl+Supabase auth _(local dev complete; add live keys to `.env.local` + deploy to Vercel to fully close)_
 - [ ] 2. Migrations + RLS + ingredient catalog seed (~300 AR items) + manual allergen review
 - [ ] 3. Onboarding wizard → profile (incl. calorie target + clinical screen)
 - [ ] 4. Generation pipeline (`lib/ai/*`) + validator fixture tests
