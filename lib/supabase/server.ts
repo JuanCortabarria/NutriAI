@@ -1,5 +1,7 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { User } from "@supabase/supabase-js";
 import { redirect } from "@/i18n/navigation";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -40,20 +42,28 @@ export async function createClient() {
 }
 
 /**
- * Returns the authenticated user, or redirects to the localized welcome screen
- * when Supabase is unconfigured or there is no session. Use in the app shell
- * and any authenticated page so the Supabase client is only built when usable.
+ * The current authenticated user (or null). Memoized per request with React
+ * `cache`, so the app shell layout and its page share a single `getUser()`
+ * network call. Returns null when Supabase is unconfigured.
  */
-export async function requireUser(locale: string) {
-  if (!isSupabaseConfigured) {
-    redirect({ href: "/", locale });
-  }
+export const getCurrentUser = cache(async (): Promise<User | null> => {
+  if (!isSupabaseConfigured) return null;
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  return user;
+});
+
+/**
+ * Returns the authenticated user, or redirects to the localized welcome screen
+ * when there is no session. Use in the app shell and any authenticated page.
+ */
+export async function requireUser(locale: string): Promise<User> {
+  const user = await getCurrentUser();
   if (!user) {
     redirect({ href: "/", locale });
   }
-  return user;
+  // `redirect` throws, so `user` is non-null past this point.
+  return user!;
 }
