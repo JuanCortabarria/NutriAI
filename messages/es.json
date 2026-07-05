@@ -7,8 +7,12 @@
     "languageName": "Español",
     "otherLanguageName": "English",
     "loading": "Cargando…",
-    "comingSoon": "Próximamente. Esta pantalla se construye en una etapa siguiente.",
-    "back": "Volver"
+    "comingSoon": "Muy pronto",
+    "comingSoonDescription": "Estamos construyendo esta pantalla. Volvé en la próxima actualización.",
+    "back": "Volver",
+    "somethingWrong": "Algo salió mal",
+    "errorDescription": "Ocurrió un error inesperado. Probá de nuevo.",
+    "tryAgain": "Reintentar"
   },
   "nav": {
     "plan": "Plan",
@@ -16,13 +20,18 @@
     "checkin": "Balance",
     "profile": "Perfil"
   },
+  "welcome": {
+    "benefit1": "Plan de 7 días personalizado",
+    "benefit2": "Lista de compras por pasillo",
+    "benefit3": "Recetas simples y económicas"
+  },
   "auth": {
     "promise": "Planes de comidas simples, ricos y económicos para tu semana.",
     "continueWithGoogle": "Continuar con Google",
     "or": "o",
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "tu@correo.com",
-    "sendMagicLink": "Enviar enlace mágico",
+    "sendMagicLink": "Ingresar con enlace mágico",
     "sending": "Enviando…",
     "magicLinkSent": "Te enviamos un enlace para ingresar. Revisá tu correo.",
     "magicLinkError": "No pudimos enviar el enlace. Probá de nuevo.",
@@ -37,8 +46,10 @@
   },
   "plan": {
     "title": "Tu plan",
-    "signedInAs": "Sesión iniciada como {email}",
-    "scaffoldNote": "Pantalla en construcción — la generación del plan llega en una etapa próxima."
+    "weekLabel": "Esta semana",
+    "emptyTitle": "Todavía no generaste tu plan",
+    "emptyDescription": "Acá vas a ver tu plan de 7 días con recetas y la lista de compras lista para usar.",
+    "generate": "Generar mi plan"
   },
   "onboarding": {
     "title": "Configuremos tu perfil"
@@ -53,7 +64,10 @@
     "title": "Balance semanal"
   },
   "profile": {
-    "title": "Perfil"
+    "title": "Perfil",
+    "accountSection": "Cuenta",
+    "preferencesSection": "Preferencias",
+    "languageLabel": "Idioma"
   },
   "legal": {
     "title": "Términos y privacidad"

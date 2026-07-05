@@ -7,8 +7,12 @@
     "languageName": "English",
     "otherLanguageName": "Español",
     "loading": "Loading…",
-    "comingSoon": "Coming soon. This screen is built in a later phase.",
-    "back": "Back"
+    "comingSoon": "Coming soon",
+    "comingSoonDescription": "We're building this screen. Check back in the next update.",
+    "back": "Back",
+    "somethingWrong": "Something went wrong",
+    "errorDescription": "An unexpected error occurred. Please try again.",
+    "tryAgain": "Try again"
   },
   "nav": {
     "plan": "Plan",
@@ -16,13 +20,18 @@
     "checkin": "Check-in",
     "profile": "Profile"
   },
+  "welcome": {
+    "benefit1": "A personalized 7-day plan",
+    "benefit2": "Groceries sorted by aisle",
+    "benefit3": "Simple, budget-friendly recipes"
+  },
   "auth": {
     "promise": "Simple, tasty, budget-friendly meal plans for your week.",
     "continueWithGoogle": "Continue with Google",
     "or": "or",
     "emailLabel": "Email",
     "emailPlaceholder": "you@email.com",
-    "sendMagicLink": "Send magic link",
+    "sendMagicLink": "Continue with magic link",
     "sending": "Sending…",
     "magicLinkSent": "We sent you a sign-in link. Check your inbox.",
     "magicLinkError": "We couldn't send the link. Please try again.",
@@ -37,8 +46,10 @@
   },
   "plan": {
     "title": "Your plan",
-    "signedInAs": "Signed in as {email}",
-    "scaffoldNote": "Screen under construction — plan generation arrives in a later phase."
+    "weekLabel": "This week",
+    "emptyTitle": "You haven't generated a plan yet",
+    "emptyDescription": "This is where your 7-day plan with recipes and a ready-to-use grocery list will appear.",
+    "generate": "Generate my plan"
   },
   "onboarding": {
     "title": "Let's set up your profile"
@@ -53,7 +64,10 @@
     "title": "Weekly check-in"
   },
   "profile": {
-    "title": "Profile"
+    "title": "Profile",
+    "accountSection": "Account",
+    "preferencesSection": "Preferences",
+    "languageLabel": "Language"
   },
   "legal": {
     "title": "Terms & privacy"

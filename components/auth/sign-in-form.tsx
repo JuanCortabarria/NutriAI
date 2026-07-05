@@ -3,12 +3,16 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Google sign-in is shown only once the provider is actually enabled in
+// Supabase; disabled for now so we don't render a button that errors.
+const GOOGLE_ENABLED = process.env.NEXT_PUBLIC_ENABLE_GOOGLE_AUTH === "true";
 
 function GoogleIcon() {
   return (
@@ -94,41 +98,64 @@ export function SignInForm({ locale }: { locale: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Button
-        type="button"
-        variant="outline"
-        className="h-11 w-full gap-2"
-        onClick={handleGoogle}
-        disabled={googleLoading}
-      >
-        <GoogleIcon />
-        {t("continueWithGoogle")}
-      </Button>
+      {GOOGLE_ENABLED ? (
+        <>
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 w-full gap-2"
+            onClick={handleGoogle}
+            disabled={googleLoading}
+          >
+            {googleLoading ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden />
+            ) : (
+              <GoogleIcon />
+            )}
+            {t("continueWithGoogle")}
+          </Button>
 
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" />
-        {t("or")}
-        <span className="h-px flex-1 bg-border" />
-      </div>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            {t("or")}
+            <span className="h-px flex-1 bg-border" />
+          </div>
+        </>
+      ) : null}
 
-      <form onSubmit={handleMagicLink} className="flex flex-col gap-2">
-        <Label htmlFor="email">{t("emailLabel")}</Label>
-        <Input
-          id="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="h-11"
-        />
+      <form onSubmit={handleMagicLink} className="flex flex-col gap-2.5">
+        <Label htmlFor="email" className="text-sm font-medium">
+          {t("emailLabel")}
+        </Label>
+        <div className="relative">
+          <Mail
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden
+          />
+          <Input
+            id="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder={t("emailPlaceholder")}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="h-11 pl-9"
+          />
+        </div>
         <Button
           type="submit"
-          className="h-11 w-full bg-primary text-primary-foreground hover:bg-primary-dark"
+          className="mt-1 h-11 w-full gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary-dark"
           disabled={emailLoading}
         >
-          {emailLoading ? t("sending") : t("sendMagicLink")}
+          {emailLoading ? (
+            <>
+              <Loader2 className="size-4 animate-spin" aria-hidden />
+              {t("sending")}
+            </>
+          ) : (
+            t("sendMagicLink")
+          )}
         </Button>
       </form>
     </div>

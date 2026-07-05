@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { UtensilsCrossed } from "lucide-react";
 import { ScreenStub } from "@/components/screen-stub";
 
 export default async function RecipePage({
@@ -9,5 +10,5 @@ export default async function RecipePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("recipe");
-  return <ScreenStub title={t("title")} />;
+  return <ScreenStub title={t("title")} icon={UtensilsCrossed} />;
 }

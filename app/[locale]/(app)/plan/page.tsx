@@ -1,37 +1,36 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CalendarDays } from "lucide-react";
+import { Screen } from "@/components/layout/screen";
+import { PageHeader } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/empty-state";
 import { Disclaimer } from "@/components/disclaimer";
-import { requireUser } from "@/lib/supabase/server";
+import { Button } from "@/components/ui/button";
+import type { LocaleParams } from "@/i18n/types";
 
-export default async function PlanPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+// Auth is enforced by the (app) layout; this screen only reads translations.
+export default async function PlanPage({ params }: LocaleParams) {
   const { locale } = await params;
   setRequestLocale(locale);
-
-  const user = await requireUser(locale);
   const t = await getTranslations("plan");
 
   return (
-    <main className="flex flex-col gap-5 px-6 py-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+    <Screen>
+      <PageHeader title={t("title")} description={t("weekLabel")} />
 
-      {user?.email ? (
-        <div className="rounded-xl border border-border bg-card p-4">
-          <p className="text-sm font-medium text-primary">
-            {t("signedInAs", { email: user.email })}
-          </p>
-        </div>
-      ) : null}
+      <EmptyState
+        icon={CalendarDays}
+        title={t("emptyTitle")}
+        description={t("emptyDescription")}
+        action={
+          <Button disabled className="mt-1">
+            {t("generate")}
+          </Button>
+        }
+      />
 
-      <div className="rounded-xl border border-dashed border-border bg-surface p-4 text-sm text-muted-foreground">
-        {t("scaffoldNote")}
-      </div>
-
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-4">
         <Disclaimer />
       </div>
-    </main>
+    </Screen>
   );
 }
