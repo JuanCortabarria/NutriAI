@@ -3,7 +3,7 @@ import { LanguageToggle } from "@/components/auth/language-toggle";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Screen } from "@/components/layout/screen";
 import { PageHeader } from "@/components/layout/page-header";
-import { requireUser, createClient } from "@/lib/supabase/server";
+import { requireUser, createClient, getProfile } from "@/lib/supabase/server";
 import { mondayOf, toDateString } from "@/lib/week";
 import type { LocaleParams } from "@/i18n/types";
 
@@ -12,45 +12,54 @@ export default async function ProfilePage({ params }: LocaleParams) {
   setRequestLocale(locale);
 
   const user = await requireUser(locale);
+  const profile = await getProfile();
   const supabase = await createClient();
 
-  const [{ data: profileData }, { data: planData }] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("birth_year, weight_kg, household_size, goals")
-      .eq("id", user.id)
-      .maybeSingle(),
-    supabase
-      .from("plans")
-      .select("plan_meals(count)")
-      .eq("user_id", user.id)
-      .eq("week_start", toDateString(mondayOf()))
-      .maybeSingle(),
-  ]);
-
-  const profile = profileData as {
-    birth_year: number | null;
-    weight_kg: number | null;
-    household_size: number | null;
-    goals: string[] | null;
-  } | null;
-  const plan = planData as { plan_meals: { count: number }[] } | null;
+  const { data: planData } = await supabase
+    .from("plans")
+    .select("plan_meals(count)")
+    .eq("user_id", user.id)
+    .eq("week_start", toDateString(mondayOf()))
+    .maybeSingle();
+  const mealsCount =
+    (planData as { plan_meals: { count: number }[] } | null)?.plan_meals?.[0]
+      ?.count ?? 0;
 
   const t = await getTranslations();
 
-  // Demo fallbacks so the profile always shows pre-loaded info.
-  const age = new Date().getFullYear() - (profile?.birth_year ?? 1993);
-  const weight = profile?.weight_kg ?? 72;
-  const household = profile?.household_size ?? 3;
-  const goal = profile?.goals?.[0] ?? "balanced";
-  const mealsCount = plan?.plan_meals?.[0]?.count ?? 0;
-  const initial = user.email?.[0]?.toUpperCase() ?? "U";
+  // Real values only — no invented data. Missing → em dash.
+  const age = profile?.birth_year
+    ? new Date().getFullYear() - profile.birth_year
+    : null;
+  const primaryGoal = profile?.goals?.[0] ?? null;
+  const displayName = profile?.first_name || user.email;
+  const initial = (profile?.first_name || user.email || "U")[0]!.toUpperCase();
 
   const about = [
-    { emoji: "🎂", label: t("profile.age"), value: t("profile.ageValue", { count: age }) },
-    { emoji: "⚖️", label: t("profile.weight"), value: t("profile.weightValue", { count: weight }) },
-    { emoji: "👥", label: t("profile.household"), value: t("profile.householdValue", { count: household }) },
-    { emoji: "🎯", label: t("profile.goal"), value: t(`goals.${goal}`) },
+    {
+      emoji: "🎂",
+      label: t("profile.age"),
+      value: age ? t("profile.ageValue", { count: age }) : "—",
+    },
+    {
+      emoji: "⚖️",
+      label: t("profile.weight"),
+      value: profile?.weight_kg
+        ? t("profile.weightValue", { count: profile.weight_kg })
+        : "—",
+    },
+    {
+      emoji: "👥",
+      label: t("profile.household"),
+      value: profile?.household_size
+        ? t("profile.householdValue", { count: profile.household_size })
+        : "—",
+    },
+    {
+      emoji: "🎯",
+      label: t("profile.goal"),
+      value: primaryGoal ? t(`goals.${primaryGoal}`) : "—",
+    },
   ];
 
   return (
@@ -63,12 +72,12 @@ export default async function ProfilePage({ params }: LocaleParams) {
           {initial}
         </div>
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium">{user.email}</p>
-          <p className="text-xs text-muted-foreground">Nutri AI</p>
+          <p className="truncate text-sm font-medium">{displayName}</p>
+          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
         </div>
       </div>
 
-      {/* Your week */}
+      {/* Your week — real numbers only */}
       <section
         className="animate-in fade-in slide-in-from-bottom-2 space-y-2"
         style={{ animationDelay: "60ms", animationFillMode: "both" }}
@@ -76,19 +85,23 @@ export default async function ProfilePage({ params }: LocaleParams) {
         <h2 className="px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
           {t("profile.weekSection")}
         </h2>
-        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
-          <p className="flex items-center gap-2 text-sm">
-            <span aria-hidden>📈</span>
-            <span className="font-medium">{t("profile.lastWeek")}</span>
-          </p>
-          <p className="mt-1 text-base font-semibold text-foreground">
-            {t("profile.lastWeekValue")}
-          </p>
-          <p className="mt-3 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <span aria-hidden>🍽️</span>
-            <span className="font-semibold text-foreground">{mealsCount}</span>
-            {t("profile.mealsPlanned")}
-          </p>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="text-2xl font-semibold tabular-nums text-foreground">
+              {mealsCount}
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              🍽️ {t("profile.mealsPlanned")}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="text-2xl font-semibold tabular-nums text-foreground">
+              {profile?.calorie_target ?? "—"}
+            </p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              🎯 {t("profile.calorieTarget")}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -102,10 +115,7 @@ export default async function ProfilePage({ params }: LocaleParams) {
         </h2>
         <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
           {about.map((row) => (
-            <div
-              key={row.label}
-              className="flex items-center gap-3 px-4 py-3"
-            >
+            <div key={row.label} className="flex items-center gap-3 px-4 py-3">
               <span className="text-lg" aria-hidden>
                 {row.emoji}
               </span>

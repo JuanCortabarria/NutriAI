@@ -5,7 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { Screen } from "@/components/layout/screen";
 import { Disclaimer } from "@/components/disclaimer";
 import { MacroTiles } from "@/components/macros";
-import { requireUser, createClient } from "@/lib/supabase/server";
+import { requireUser, createClient, getProfile } from "@/lib/supabase/server";
+import { allergenConflicts } from "@/lib/safety";
 import { recipeVisual } from "@/lib/recipe-visual";
 
 type IngredientRow = {
@@ -24,6 +25,9 @@ type RecipeRow = {
   carbs_g: number | null;
   fat_g: number | null;
   steps: string[];
+  allergens: string[] | null;
+  source: string;
+  status: string;
   recipe_ingredients: IngredientRow[];
 };
 
@@ -38,17 +42,24 @@ export default async function RecipePage({
   setRequestLocale(locale);
 
   await requireUser(locale);
+  const profile = await getProfile();
   const supabase = await createClient();
 
   const { data } = await supabase
     .from("recipes")
     .select(
-      "id, title, slot, prep_minutes, servings_base, kcal_per_serving, protein_g, carbs_g, fat_g, steps, recipe_ingredients(qty, unit, ingredient_catalog(name_es, name_en))",
+      "id, title, slot, prep_minutes, servings_base, kcal_per_serving, protein_g, carbs_g, fat_g, steps, allergens, source, status, recipe_ingredients(qty, unit, ingredient_catalog(name_es, name_en))",
     )
     .eq("id", id)
     .maybeSingle();
   const recipe = data as RecipeRow | null;
   if (!recipe) notFound();
+
+  // Safety alert (rule #1): flag any overlap with the user's declared allergens.
+  const conflicts = allergenConflicts(
+    profile?.allergens ?? [],
+    recipe.allergens ?? [],
+  );
 
   const t = await getTranslations();
   const { emoji, gradient } = recipeVisual(recipe.slot, recipe.title);
@@ -88,7 +99,36 @@ export default async function RecipePage({
           <Clock className="size-4" aria-hidden />
           {recipe.prep_minutes} min · {t("recipe.forServings", { count: recipe.servings_base })}
         </p>
+        {/* Traceability (audit §6): make the recipe's provenance explicit. */}
+        <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground">
+          {recipe.status === "approved"
+            ? `✅ ${t("recipe.reviewedBadge")}`
+            : `🤖 ${t("recipe.aiBadge")}`}
+        </p>
       </header>
+
+      {conflicts.length > 0 ? (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-2xl border border-danger/40 bg-danger/5 p-4"
+        >
+          <span className="mt-0.5 text-lg" aria-hidden>
+            ⚠️
+          </span>
+          <div className="text-sm">
+            <p className="font-semibold text-danger">
+              {t("recipe.allergenAlertTitle")}
+            </p>
+            <p className="mt-0.5 text-muted-foreground">
+              {t("recipe.allergenAlertBody", {
+                list: conflicts
+                  .map((a) => t(`allergens.${a}`))
+                  .join(", "),
+              })}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {hasMacros ? (
         <section className="space-y-2">

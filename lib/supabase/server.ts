@@ -55,6 +55,46 @@ export const getCurrentUser = cache(async (): Promise<User | null> => {
   return user;
 });
 
+export type Profile = {
+  id: string;
+  language: string;
+  first_name: string | null;
+  household_size: number;
+  goals: string[];
+  meals_enabled: string[];
+  budget_weekly: number | null;
+  cooking_time: string;
+  diet_type: string;
+  allergens: string[];
+  dislikes: string[];
+  sex: string | null;
+  birth_year: number | null;
+  weight_kg: number | null;
+  height_cm: number | null;
+  activity_level: string | null;
+  calorie_target: number | null;
+  conditions: string[];
+  clinical_flag: boolean;
+};
+
+/**
+ * The current user's profile row (or null before onboarding). Memoized per
+ * request so the shell layout and pages share one query.
+ */
+export const getProfile = cache(async (): Promise<Profile | null> => {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("profiles")
+    .select(
+      "id, language, first_name, household_size, goals, meals_enabled, budget_weekly, cooking_time, diet_type, allergens, dislikes, sex, birth_year, weight_kg, height_cm, activity_level, calorie_target, conditions, clinical_flag",
+    )
+    .eq("id", user.id)
+    .maybeSingle();
+  return (data as Profile) ?? null;
+});
+
 /**
  * Returns the authenticated user, or redirects to the localized welcome screen
  * when there is no session. Use in the app shell and any authenticated page.

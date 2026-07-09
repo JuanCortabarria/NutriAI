@@ -4,11 +4,13 @@ import { Link } from "@/i18n/navigation";
 import { Screen } from "@/components/layout/screen";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/empty-state";
+import { ClinicalReferral } from "@/components/clinical-referral";
 import { Disclaimer } from "@/components/disclaimer";
 import { RecommendedRecipes } from "@/components/recommended-recipes";
 import type { RecipeCardData } from "@/components/recipe-card";
 import { Button } from "@/components/ui/button";
-import { requireUser, createClient } from "@/lib/supabase/server";
+import { recipeIsSafe } from "@/lib/safety";
+import { requireUser, createClient, getProfile } from "@/lib/supabase/server";
 import { addDays, mondayOf, toDateString, todayIndex } from "@/lib/week";
 import { recipeVisual } from "@/lib/recipe-visual";
 import type { LocaleParams } from "@/i18n/types";
@@ -30,6 +32,20 @@ export default async function PlanPage({ params }: LocaleParams) {
   setRequestLocale(locale);
 
   const user = await requireUser(locale);
+  const profile = await getProfile();
+  const t0 = await getTranslations();
+
+  // Clinical gate (rule #6): users flagged in the health interview never get
+  // a generated plan — they get professional guidance instead.
+  if (profile?.clinical_flag) {
+    return (
+      <Screen>
+        <PageHeader title={t0("plan.title")} />
+        <ClinicalReferral />
+      </Screen>
+    );
+  }
+
   const supabase = await createClient();
   const weekStart = mondayOf();
 
@@ -45,14 +61,24 @@ export default async function PlanPage({ params }: LocaleParams) {
 
   const { data: recData } = await supabase
     .from("recipes")
-    .select("id, title, slot, prep_minutes, kcal_per_serving, diet_tags")
+    .select("id, title, slot, prep_minutes, kcal_per_serving, diet_tags, allergens")
     .eq("language", locale)
-    .eq("status", "approved")
+    .in("status", ["approved", "candidate"])
     .order("prep_minutes", { ascending: true })
-    .limit(8);
-  const recommended = (recData ?? []) as RecipeCardData[];
+    .limit(16);
+  // Recommendations honor the same safety rules as the plan itself.
+  const recommended = ((recData ?? []) as (RecipeCardData & { allergens: string[] })[])
+    .filter((r) =>
+      profile
+        ? recipeIsSafe(profile, {
+            allergens: r.allergens ?? [],
+            diet_tags: r.diet_tags ?? [],
+          })
+        : true,
+    )
+    .slice(0, 8);
 
-  const t = await getTranslations();
+  const t = t0;
   const loadSample = createDemoPlan.bind(null, locale);
 
   if (!plan || plan.plan_meals.length === 0) {

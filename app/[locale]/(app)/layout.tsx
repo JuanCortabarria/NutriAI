@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
 import { BottomNav } from "@/components/bottom-nav";
-import { requireUser } from "@/lib/supabase/server";
+import { getProfile, requireUser } from "@/lib/supabase/server";
 import type { LocaleParams } from "@/i18n/types";
 
 // The authenticated shell depends on per-request auth cookies, so it must be
@@ -16,6 +17,11 @@ export default async function AppLayout({
 
   // Auth guard for the whole authenticated shell.
   await requireUser(locale);
+  // New users complete the interview before entering the app.
+  const profile = await getProfile();
+  if (!profile) {
+    redirect({ href: "/onboarding", locale });
+  }
 
   return (
     <div className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col">
