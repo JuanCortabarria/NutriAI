@@ -48,17 +48,66 @@
     "title": "Your plan",
     "weekLabel": "This week",
     "emptyTitle": "You haven't generated a plan yet",
-    "emptyDescription": "This is where your 7-day plan with recipes and a ready-to-use grocery list will appear.",
-    "generate": "Generate my plan"
+    "emptyDescription": "Load a sample week to see how your plan looks with recipes.",
+    "loadSample": "Load a sample week",
+    "reshuffle": "Load another week",
+    "today": "Today",
+    "recommended": "Recipes for your week"
+  },
+  "diets": {
+    "omnivore": "Omnivore",
+    "vegetarian": "Vegetarian",
+    "vegan": "Vegan",
+    "pescatarian": "Pescatarian"
+  },
+  "slots": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Snack"
+  },
+  "goals": {
+    "balanced": "Balanced",
+    "save_money": "Save money",
+    "save_time": "Save time",
+    "weight_loss": "Weight loss",
+    "muscle_gain": "Muscle gain"
+  },
+  "aisles": {
+    "verduleria": "Produce",
+    "carniceria": "Butcher",
+    "pescaderia": "Fishmonger",
+    "fiambreria": "Deli",
+    "lacteos": "Dairy",
+    "panaderia": "Bakery",
+    "almacen": "Pantry",
+    "congelados": "Frozen",
+    "bebidas": "Drinks",
+    "otros": "Other"
   },
   "onboarding": {
     "title": "Let's set up your profile"
   },
   "recipe": {
-    "title": "Recipe"
+    "title": "Recipe",
+    "ingredients": "Ingredients",
+    "steps": "Steps",
+    "forServings": "For {count} servings",
+    "estimatedPerServing": "Per serving (estimated)",
+    "kcal": "Calories",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat"
   },
   "groceries": {
-    "title": "Grocery list"
+    "title": "Grocery list",
+    "subtitle": "Sorted by aisle",
+    "progress": "{checked} of {total}",
+    "allDone": "All done! 🎉",
+    "pantryTitle": "Already have it?",
+    "emptyTitle": "No list yet",
+    "emptyDescription": "Create your weekly plan and we'll build the grocery list automatically.",
+    "goToPlan": "Go to my plan"
   },
   "checkin": {
     "title": "Weekly check-in"
@@ -66,8 +115,21 @@
   "profile": {
     "title": "Profile",
     "accountSection": "Account",
+    "aboutSection": "About you",
+    "weekSection": "Your week",
     "preferencesSection": "Preferences",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "age": "Age",
+    "weight": "Weight",
+    "household": "Household",
+    "goal": "Goal",
+    "ageValue": "{count} years",
+    "weightValue": "{count} kg",
+    "householdValue": "{count} people",
+    "mealsPlanned": "meals this week",
+    "lastWeek": "Last week's improvement",
+    "lastWeekValue": "You cooked 5 of 7 dinners 🔥",
+    "editHint": "Profile editing is coming soon ✏️"
   },
   "legal": {
     "title": "Terms & privacy"

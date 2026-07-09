@@ -48,17 +48,66 @@
     "title": "Tu plan",
     "weekLabel": "Esta semana",
     "emptyTitle": "Todavía no generaste tu plan",
-    "emptyDescription": "Acá vas a ver tu plan de 7 días con recetas y la lista de compras lista para usar.",
-    "generate": "Generar mi plan"
+    "emptyDescription": "Cargá una semana de ejemplo para ver cómo se ve tu plan con recetas.",
+    "loadSample": "Cargar semana de ejemplo",
+    "reshuffle": "Cargar otra semana",
+    "today": "Hoy",
+    "recommended": "Recetas para tu semana"
+  },
+  "diets": {
+    "omnivore": "Omnívoro",
+    "vegetarian": "Vegetariano",
+    "vegan": "Vegano",
+    "pescatarian": "Pescetariano"
+  },
+  "slots": {
+    "breakfast": "Desayuno",
+    "lunch": "Almuerzo",
+    "dinner": "Cena",
+    "snack": "Merienda"
+  },
+  "goals": {
+    "balanced": "Equilibrado",
+    "save_money": "Ahorrar dinero",
+    "save_time": "Ahorrar tiempo",
+    "weight_loss": "Bajar de peso",
+    "muscle_gain": "Ganar músculo"
+  },
+  "aisles": {
+    "verduleria": "Verdulería",
+    "carniceria": "Carnicería",
+    "pescaderia": "Pescadería",
+    "fiambreria": "Fiambrería",
+    "lacteos": "Lácteos",
+    "panaderia": "Panadería",
+    "almacen": "Almacén",
+    "congelados": "Congelados",
+    "bebidas": "Bebidas",
+    "otros": "Otros"
   },
   "onboarding": {
     "title": "Configuremos tu perfil"
   },
   "recipe": {
-    "title": "Receta"
+    "title": "Receta",
+    "ingredients": "Ingredientes",
+    "steps": "Preparación",
+    "forServings": "Para {count} porciones",
+    "estimatedPerServing": "Por porción (estimado)",
+    "kcal": "Calorías",
+    "protein": "Proteínas",
+    "carbs": "Carbohidratos",
+    "fat": "Grasas"
   },
   "groceries": {
-    "title": "Lista de compras"
+    "title": "Lista de compras",
+    "subtitle": "Ordenada por pasillo",
+    "progress": "{checked} de {total}",
+    "allDone": "¡Compra completa! 🎉",
+    "pantryTitle": "¿Ya lo tenés?",
+    "emptyTitle": "Todavía no hay lista",
+    "emptyDescription": "Generá tu plan de la semana y armamos la lista de compras automáticamente.",
+    "goToPlan": "Ir a mi plan"
   },
   "checkin": {
     "title": "Balance semanal"
@@ -66,8 +115,21 @@
   "profile": {
     "title": "Perfil",
     "accountSection": "Cuenta",
+    "aboutSection": "Sobre vos",
+    "weekSection": "Tu semana",
     "preferencesSection": "Preferencias",
-    "languageLabel": "Idioma"
+    "languageLabel": "Idioma",
+    "age": "Edad",
+    "weight": "Peso",
+    "household": "Integrantes",
+    "goal": "Objetivo",
+    "ageValue": "{count} años",
+    "weightValue": "{count} kg",
+    "householdValue": "{count} personas",
+    "mealsPlanned": "comidas esta semana",
+    "lastWeek": "Mejora de la semana pasada",
+    "lastWeekValue": "Cocinaste 5 de 7 cenas 🔥",
+    "editHint": "La edición de tu perfil llega pronto ✏️"
   },
   "legal": {
     "title": "Términos y privacidad"
