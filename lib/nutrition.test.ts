@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   bmrMifflinStJeor,
   calorieTarget,
+  computeRecipeMacros,
   macroSplit,
   waterTargetMl,
   CALORIE_FLOOR,
+  type CatalogNutrition,
 } from "./nutrition";
 
 describe("bmrMifflinStJeor", () => {
@@ -49,6 +51,36 @@ describe("waterTargetMl", () => {
   it("estimates 35 ml/kg rounded to 100 ml", () => {
     expect(waterTargetMl(70)).toBe(2500); // 2450 → 2500
     expect(waterTargetMl(80)).toBe(2800);
+  });
+});
+
+describe("computeRecipeMacros", () => {
+  const catalog = new Map<string, CatalogNutrition>([
+    ["arroz", { default_unit: "g", grams_per_unit: null, kcal_per_100: 130, protein_per_100: 2.7, carbs_per_100: 28, fat_per_100: 0.3 }],
+    ["huevo", { default_unit: "unit", grams_per_unit: 50, kcal_per_100: 155, protein_per_100: 13, carbs_per_100: 1.1, fat_per_100: 11 }],
+    ["misterio", { default_unit: "unit", grams_per_unit: null, kcal_per_100: 100, protein_per_100: 1, carbs_per_100: 1, fat_per_100: 1 }],
+  ]);
+
+  it("computes per-serving macros from catalog per-100 values", () => {
+    // 200 g arroz (260 kcal) + 2 huevos = 100 g (155 kcal) → 415 kcal / 2 servings
+    const m = computeRecipeMacros(
+      [
+        { slug: "arroz", qty: 200, unit: "g" },
+        { slug: "huevo", qty: 2, unit: "unit" },
+      ],
+      catalog,
+    );
+    expect(m).toEqual({ kcal_per_serving: 208, protein_g: 9, carbs_g: 29, fat_g: 6 });
+  });
+
+  it("returns null for unknown slugs (never invents values)", () => {
+    expect(computeRecipeMacros([{ slug: "nope", qty: 100, unit: "g" }], catalog)).toBeNull();
+  });
+
+  it("returns null when a unit item lacks grams_per_unit", () => {
+    expect(
+      computeRecipeMacros([{ slug: "misterio", qty: 1, unit: "unit" }], catalog),
+    ).toBeNull();
   });
 });
 

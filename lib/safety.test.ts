@@ -1,5 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { allergenConflicts, dietAllows, recipeIsSafe } from "./safety";
+import {
+  allergenConflicts,
+  dietAllows,
+  ingredientAllowedForDiet,
+  recipeIsSafe,
+} from "./safety";
+
+describe("ingredientAllowedForDiet", () => {
+  it("vegan rejects meat, fish, dairy, egg and honey flags", () => {
+    expect(ingredientAllowedForDiet("vegan", ["dairy"])).toBe(false);
+    expect(ingredientAllowedForDiet("vegan", ["egg"])).toBe(false);
+    expect(ingredientAllowedForDiet("vegan", [])).toBe(true);
+  });
+  it("vegetarian rejects meat/fish but allows dairy and egg", () => {
+    expect(ingredientAllowedForDiet("vegetarian", ["meat"])).toBe(false);
+    expect(ingredientAllowedForDiet("vegetarian", ["dairy", "egg"])).toBe(true);
+  });
+  it("pescatarian allows fish but not meat; omnivore allows all", () => {
+    expect(ingredientAllowedForDiet("pescatarian", ["fish"])).toBe(true);
+    expect(ingredientAllowedForDiet("pescatarian", ["meat"])).toBe(false);
+    expect(ingredientAllowedForDiet("omnivore", ["meat", "dairy"])).toBe(true);
+  });
+});
 
 describe("allergenConflicts", () => {
   it("returns the offending allergens", () => {

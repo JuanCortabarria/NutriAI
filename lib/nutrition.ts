@@ -64,6 +64,80 @@ export function waterTargetMl(weightKg: number): number {
 
 export type MacroSplit = { protein_g: number; carbs_g: number; fat_g: number };
 
+// ---------------------------------------------------------------------------
+// Recipe macro rollups from ingredient_catalog data (spec §5.1 step 6).
+// ---------------------------------------------------------------------------
+
+export type CatalogNutrition = {
+  default_unit: "g" | "ml" | "unit";
+  grams_per_unit: number | null; // required when default_unit === "unit"
+  kcal_per_100: number | null;
+  protein_per_100: number | null;
+  carbs_per_100: number | null;
+  fat_per_100: number | null;
+};
+
+export type RecipeIngredientInput = {
+  slug: string;
+  qty: number; // for servingsBase servings
+  unit: "g" | "ml" | "unit";
+};
+
+export type RecipeMacros = {
+  kcal_per_serving: number;
+  protein_g: number;
+  carbs_g: number;
+  fat_g: number;
+};
+
+/** Edible grams for one recipe ingredient, or null when not derivable. */
+export function ingredientGrams(
+  ing: RecipeIngredientInput,
+  cat: CatalogNutrition,
+): number | null {
+  if (ing.unit === "unit") {
+    return cat.grams_per_unit == null ? null : ing.qty * cat.grams_per_unit;
+  }
+  // ml treated as g for per-100 nutrition values (standard approximation).
+  return ing.qty;
+}
+
+/**
+ * Per-serving macros for a recipe, computed strictly from catalog data.
+ * Returns null when any ingredient lacks the data needed (unknown slug,
+ * missing kcal, or unit-based item without grams_per_unit) — callers must
+ * treat that as "unknown", never invent values (audit C4).
+ */
+export function computeRecipeMacros(
+  ingredients: RecipeIngredientInput[],
+  catalog: Map<string, CatalogNutrition>,
+  servingsBase = 2,
+): RecipeMacros | null {
+  let kcal = 0;
+  let protein = 0;
+  let carbs = 0;
+  let fat = 0;
+
+  for (const ing of ingredients) {
+    const cat = catalog.get(ing.slug);
+    if (!cat || cat.kcal_per_100 == null) return null;
+    const grams = ingredientGrams(ing, cat);
+    if (grams == null) return null;
+    const factor = grams / 100;
+    kcal += cat.kcal_per_100 * factor;
+    protein += (cat.protein_per_100 ?? 0) * factor;
+    carbs += (cat.carbs_per_100 ?? 0) * factor;
+    fat += (cat.fat_per_100 ?? 0) * factor;
+  }
+
+  return {
+    kcal_per_serving: Math.round(kcal / servingsBase),
+    protein_g: Math.round(protein / servingsBase),
+    carbs_g: Math.round(carbs / servingsBase),
+    fat_g: Math.round(fat / servingsBase),
+  };
+}
+
 /**
  * Macro split for a calorie target. Protein share rises for muscle_gain and
  * weight_loss (satiety/retention); fat fixed at 30%; carbs take the rest.

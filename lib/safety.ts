@@ -43,6 +43,23 @@ export function dietAllows(
   return recipeDietTags.some((tag) => allowed.includes(tag));
 }
 
+/** Ingredient diet_flags forbidden per diet type (spec §4: meat|fish|dairy|egg|honey). */
+const DIET_FORBIDDEN_FLAGS: Record<string, readonly string[]> = {
+  omnivore: [],
+  vegetarian: ["meat", "fish"],
+  pescatarian: ["meat"],
+  vegan: ["meat", "fish", "dairy", "egg", "honey"],
+};
+
+/** Whether a catalog ingredient (by its diet_flags) fits the user's diet type. */
+export function ingredientAllowedForDiet(
+  dietType: string,
+  dietFlags: readonly string[],
+): boolean {
+  const forbidden = DIET_FORBIDDEN_FLAGS[dietType] ?? [];
+  return !dietFlags.some((flag) => forbidden.includes(flag));
+}
+
 /** Combined check used when picking recipes for a user. */
 export function recipeIsSafe(
   profile: { allergens: readonly string[]; diet_type: string },
