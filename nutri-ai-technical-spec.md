@@ -102,10 +102,14 @@ create table ingredient_catalog (
      'almacen','panaderia','congelados','bebidas','otros')),
   default_unit text not null check (default_unit in ('g','ml','unit')),
   allergens text[] not null default '{}',
-    -- gluten|lactose|nuts|peanut|egg|fish|shellfish|soy|sesame
+    -- gluten|lactose|milk-protein|nuts|peanut|egg|fish|shellfish|soy|sesame
+    -- (milk-protein = APLV, distinct from lactose intolerance)
   diet_flags text[] not null default '{}', -- meat|fish|dairy|egg|honey (for diet filtering)
   kcal_per_100 numeric, protein_per_100 numeric,
   carbs_per_100 numeric, fat_per_100 numeric,
+  fiber_per_100 numeric,                   -- nutrition completeness
+  grams_per_unit numeric,                  -- approx edible g per 1 unit (unit-based items);
+                                           -- required by lib/nutrition macro math
   price_tier int not null default 2 check (price_tier between 1 and 3),
   is_pantry_staple boolean not null default false  -- sal, aceite, pimienta...
 );
