@@ -1,13 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CalendarDays, ClipboardList, ShoppingBasket, User } from "lucide-react";
+import { CalendarDays, ClipboardList, ShoppingCart, User } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/plan", key: "plan", Icon: CalendarDays },
-  { href: "/groceries", key: "groceries", Icon: ShoppingBasket },
+  { href: "/groceries", key: "groceries", Icon: ShoppingCart },
   { href: "/checkin", key: "checkin", Icon: ClipboardList },
   { href: "/profile", key: "profile", Icon: User },
 ] as const;

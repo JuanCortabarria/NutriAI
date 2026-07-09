@@ -1,5 +1,4 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Check } from "lucide-react";
 import { Link, redirect } from "@/i18n/navigation";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { LanguageToggle } from "@/components/auth/language-toggle";
@@ -19,9 +18,9 @@ export default async function WelcomePage({ params }: LocaleParams) {
 
   const t = await getTranslations();
   const benefits = [
-    t("welcome.benefit1"),
-    t("welcome.benefit2"),
-    t("welcome.benefit3"),
+    { emoji: "📅", text: t("welcome.benefit1") },
+    { emoji: "🛒", text: t("welcome.benefit2") },
+    { emoji: "🥗", text: t("welcome.benefit3") },
   ];
 
   return (
@@ -44,7 +43,7 @@ export default async function WelcomePage({ params }: LocaleParams) {
 
         <div className="flex flex-1 flex-col justify-center gap-7 py-8">
           <div className="space-y-3 text-center">
-            <h1 className="text-[27px] font-semibold leading-tight tracking-tight text-balance">
+            <h1 className="font-serif text-[30px] font-semibold leading-[1.12] tracking-tight text-balance">
               {t("app.tagline")}
             </h1>
             <p className="text-muted-foreground text-balance">
@@ -53,12 +52,15 @@ export default async function WelcomePage({ params }: LocaleParams) {
           </div>
 
           <ul className="mx-auto flex w-full max-w-xs flex-col gap-2.5">
-            {benefits.map((benefit) => (
-              <li key={benefit} className="flex items-center gap-3 text-sm">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Check className="size-3" aria-hidden />
+            {benefits.map(({ emoji, text }) => (
+              <li key={text} className="flex items-center gap-3 text-sm">
+                <span
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-base"
+                  aria-hidden
+                >
+                  {emoji}
                 </span>
-                <span className="text-foreground">{benefit}</span>
+                <span className="text-foreground">{text}</span>
               </li>
             ))}
           </ul>

@@ -15,7 +15,7 @@ export function PageHeader({
   return (
     <header className={cn("flex items-start justify-between gap-4", className)}>
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="font-serif text-[1.7rem] font-semibold tracking-tight text-foreground">
           {title}
         </h1>
         {description ? (

@@ -15,8 +15,9 @@
   --color-foreground: var(--foreground);
 
   --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-serif);
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -40,6 +41,13 @@
   --color-surface: var(--surface);
   --color-brand-accent: var(--brand-accent);
   --color-danger: var(--danger);
+
+  /* Coach (AI) accent + semantic macro colors (consistent across the app) */
+  --color-coach: var(--coach);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+  --color-fiber: var(--fiber);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -98,6 +106,13 @@
   /* Danger / allergen warnings */
   --danger: #dc2626;
   --destructive: #dc2626;
+
+  /* Coach (AI) accent + semantic macro colors */
+  --coach: #6366f1;
+  --protein: #7c3aed;
+  --carbs: #f59e0b;
+  --fat: #f43f5e;
+  --fiber: #14b8a6;
 
   --border: #e2e8f0;
   --input: #e2e8f0;

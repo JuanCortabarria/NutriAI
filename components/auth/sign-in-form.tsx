@@ -145,7 +145,7 @@ export function SignInForm({ locale }: { locale: string }) {
         </div>
         <Button
           type="submit"
-          className="mt-1 h-11 w-full gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary-dark"
+          className="mt-1 h-11 w-full gap-2 bg-primary text-primary-foreground shadow-sm transition-transform hover:bg-primary-dark active:scale-[0.98]"
           disabled={emailLoading}
         >
           {emailLoading ? (
