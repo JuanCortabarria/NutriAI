@@ -73,6 +73,7 @@ export type Profile = {
   height_cm: number | null;
   activity_level: string | null;
   calorie_target: number | null;
+  preference_summary: string | null;
   conditions: string[];
   clinical_flag: boolean;
 };
@@ -88,7 +89,7 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
   const { data } = await supabase
     .from("profiles")
     .select(
-      "id, language, first_name, household_size, goals, meals_enabled, budget_weekly, cooking_time, diet_type, allergens, dislikes, sex, birth_year, weight_kg, height_cm, activity_level, calorie_target, conditions, clinical_flag",
+      "id, language, first_name, household_size, goals, meals_enabled, budget_weekly, cooking_time, diet_type, allergens, dislikes, sex, birth_year, weight_kg, height_cm, activity_level, calorie_target, preference_summary, conditions, clinical_flag",
     )
     .eq("id", user.id)
     .maybeSingle();

@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/empty-state";
 import { ClinicalReferral } from "@/components/clinical-referral";
 import { Disclaimer } from "@/components/disclaimer";
+import { GenerateAiButton } from "@/components/generate-ai-button";
 import { RecommendedRecipes } from "@/components/recommended-recipes";
 import type { RecipeCardData } from "@/components/recipe-card";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,7 @@ import { recipeIsSafe } from "@/lib/safety";
 import { requireUser, createClient, getProfile } from "@/lib/supabase/server";
 import { addDays, mondayOf, toDateString, todayIndex } from "@/lib/week";
 import { recipeVisual } from "@/lib/recipe-visual";
-import type { LocaleParams } from "@/i18n/types";
-import { createDemoPlan } from "./actions";
+import { createDemoPlan, generateAiWeek } from "./actions";
 
 const SLOT_ORDER = ["breakfast", "lunch", "dinner", "snack"] as const;
 
@@ -27,8 +27,15 @@ type MealRow = {
 };
 type PlanRow = { id: string; plan_meals: MealRow[] };
 
-export default async function PlanPage({ params }: LocaleParams) {
+export default async function PlanPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ error?: string }>;
+}) {
   const { locale } = await params;
+  const { error: genError } = await searchParams;
   setRequestLocale(locale);
 
   const user = await requireUser(locale);
@@ -80,24 +87,49 @@ export default async function PlanPage({ params }: LocaleParams) {
 
   const t = t0;
   const loadSample = createDemoPlan.bind(null, locale);
+  const generateAi = generateAiWeek.bind(null, locale);
+  const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
+
+  const errorBanner = genError ? (
+    <div
+      role="alert"
+      className="rounded-2xl border border-danger/40 bg-danger/5 p-4 text-sm"
+    >
+      <span aria-hidden>⚠️ </span>
+      {genError === "invalid" ? t("plan.genErrorInvalid") : t("plan.genErrorApi")}
+    </div>
+  ) : null;
 
   if (!plan || plan.plan_meals.length === 0) {
     return (
       <Screen>
         <PageHeader title={t("plan.title")} description={t("plan.weekLabel")} />
+        {errorBanner}
         <EmptyState
           icon={CalendarDays}
           title={t("plan.emptyTitle")}
           description={t("plan.emptyDescription")}
           action={
-            <form action={loadSample}>
-              <Button
-                type="submit"
-                className="bg-primary text-primary-foreground shadow-sm transition-transform hover:bg-primary-dark active:scale-95"
-              >
-                {t("plan.loadSample")}
-              </Button>
-            </form>
+            <div className="flex flex-col items-center gap-2.5">
+              {aiEnabled ? (
+                <form action={generateAi}>
+                  <GenerateAiButton />
+                </form>
+              ) : null}
+              <form action={loadSample}>
+                <Button
+                  type="submit"
+                  variant={aiEnabled ? "outline" : "default"}
+                  className={
+                    aiEnabled
+                      ? undefined
+                      : "bg-primary text-primary-foreground shadow-sm transition-transform hover:bg-primary-dark active:scale-95"
+                  }
+                >
+                  {t("plan.loadSample")}
+                </Button>
+              </form>
+            </div>
           }
         />
         <RecommendedRecipes recipes={recommended} />
@@ -133,13 +165,21 @@ export default async function PlanPage({ params }: LocaleParams) {
         title={t("plan.title")}
         description={t("plan.weekLabel")}
         action={
-          <form action={loadSample}>
-            <Button type="submit" variant="outline" size="sm">
-              {t("plan.reshuffle")}
-            </Button>
-          </form>
+          aiEnabled ? (
+            <form action={generateAi}>
+              <GenerateAiButton small />
+            </form>
+          ) : (
+            <form action={loadSample}>
+              <Button type="submit" variant="outline" size="sm">
+                {t("plan.reshuffle")}
+              </Button>
+            </form>
+          )
         }
       />
+
+      {errorBanner}
 
       <div className="flex flex-col gap-6">
         {days.map(({ day, date, meals }, index) => (

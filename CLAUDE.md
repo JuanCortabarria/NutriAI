@@ -41,7 +41,7 @@ npx supabase db push # apply migrations
 - [x] 1. Scaffold: Next+TS+Tailwind+shadcn+next-intl+Supabase auth _(local dev complete; add live keys to `.env.local` + deploy to Vercel to fully close)_
 - [ ] 2. Migrations + RLS + ingredient catalog seed (~300 AR items) + manual allergen review
 - [ ] 3. Onboarding wizard → profile (incl. calorie target + clinical screen)
-- [ ] 4. Generation pipeline (`lib/ai/*`) + validator fixture tests
+- [x] 4. Generation pipeline (`lib/ai/*`) + validator fixture tests _(live LLM call pending a real `ANTHROPIC_API_KEY` in `.env.local`)_
 - [ ] 5. Plan + Recipe screens
 - [ ] 6. Grocery builder + tests → Groceries screen (offline-capable)
 - [ ] 7. Meal swap flow

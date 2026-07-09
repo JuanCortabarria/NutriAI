@@ -1,9 +1,36 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "@/i18n/navigation";
+import { generateWeek } from "@/lib/ai/generate";
 import { createClient, getProfile, requireUser } from "@/lib/supabase/server";
 import { recipeIsSafe } from "@/lib/safety";
 import { mondayOf, toDateString } from "@/lib/week";
+
+/**
+ * Real AI generation (Phase 4, spec §5.1): pre-filtered catalog → LLM →
+ * validated (allergen barrier #2) → persisted. Clinical users never generate
+ * (rule #6). On failure, redirects back with a user-facing error banner.
+ */
+export async function generateAiWeek(locale: string) {
+  const user = await requireUser(locale);
+  const profile = await getProfile();
+  if (!profile || profile.clinical_flag) return;
+
+  const supabase = await createClient();
+  const outcome = await generateWeek(
+    supabase,
+    user.id,
+    profile,
+    locale === "en" ? "en" : "es",
+  );
+
+  revalidatePath(`/${locale}/plan`);
+  if (!outcome.ok && outcome.reason !== "not_configured") {
+    const error = outcome.reason === "invalid_output" ? "invalid" : "api";
+    redirect({ href: { pathname: "/plan", query: { error } }, locale });
+  }
+}
 
 /**
  * Demo stand-in for the (Phase 4) AI generation pipeline: builds a 7-day plan

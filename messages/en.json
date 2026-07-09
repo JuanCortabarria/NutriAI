@@ -52,7 +52,11 @@
     "loadSample": "Load a sample week",
     "reshuffle": "Load another week",
     "today": "Today",
-    "recommended": "Recipes for your week"
+    "recommended": "Recipes for your week",
+    "generateAi": "Generate my week with AI",
+    "generatingAi": "Generating your week… (may take up to 30 s)",
+    "genErrorInvalid": "The AI couldn't produce a valid plan this time. Please try again.",
+    "genErrorApi": "We couldn't generate your plan. Please try again in a few minutes."
   },
   "diets": {
     "omnivore": "Omnivore",
