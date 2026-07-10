@@ -45,7 +45,7 @@ npx supabase db push # apply migrations
 - [ ] 5. Plan + Recipe screens
 - [ ] 6. Grocery builder + tests → Groceries screen (offline-capable)
 - [x] 7. Meal swap flow _(bank-first done; "sorprendeme" AI option pending `ANTHROPIC_API_KEY`)_
-- [ ] 8. Ratings, weekly check-in, preference memory, bank promotion cron
+- [x] 8. Ratings, weekly check-in, preference memory, bank promotion cron _(preference-memory LLM merge pending `ANTHROPIC_API_KEY`)_
 - [ ] 9. Legal, error/empty states, PostHog, Sentry, Playwright smoke
 - [ ] 10. Private beta (15–25 testers) — monitor bad-output log, week-2 retention ≥40%
 

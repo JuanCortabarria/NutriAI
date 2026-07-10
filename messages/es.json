@@ -227,6 +227,10 @@
     "fat": "Grasas",
     "aiBadge": "Creada con IA · pendiente de revisión",
     "reviewedBadge": "Revisada",
+    "rateUp": "Me gustó",
+    "rateDown": "No me gustó",
+    "cooked": "La cociné",
+    "cookedDone": "¡Cocinada! ✅",
     "allergenAlertTitle": "No coincide con tus restricciones",
     "allergenAlertBody": "Esta receta contiene: {list}."
   },
@@ -241,7 +245,29 @@
     "goToPlan": "Ir a mi plan"
   },
   "checkin": {
-    "title": "Balance semanal"
+    "title": "Balance semanal",
+    "subtitle": "Contanos cómo fue tu semana — mejora tu próximo plan.",
+    "q_effort": "¿Cuánto esfuerzo te llevó cocinar esta semana?",
+    "effort_too_much": "Demasiado",
+    "effort_ok": "Bien",
+    "effort_want_more": "Quiero más",
+    "q_budget_fit": "¿Cómo vino el presupuesto?",
+    "budget_fit_over": "Me pasé",
+    "budget_fit_ok": "Justo",
+    "budget_fit_under": "Sobró",
+    "q_variety": "¿Y la variedad de los platos?",
+    "variety_repetitive": "Repetitiva",
+    "variety_ok": "Bien",
+    "variety_too_varied": "Demasiada",
+    "notesLabel": "¿Algo más que quieras contarnos? (opcional)",
+    "notesPlaceholder": "Ej.: las cenas me quedaron grandes…",
+    "submit": "Guardar balance",
+    "saved": "¡Balance guardado! Lo usamos para tu próxima semana.",
+    "error": "No pudimos guardar. Probá de nuevo.",
+    "hint": "Tus respuestas ajustan la próxima generación del plan.",
+    "emptyTitle": "Todavía no hay semana para evaluar",
+    "emptyDescription": "Generá tu plan primero y volvé al final de la semana.",
+    "goToPlan": "Ir a mi plan"
   },
   "profile": {
     "title": "Perfil",

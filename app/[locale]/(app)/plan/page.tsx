@@ -301,7 +301,7 @@ export default async function PlanPage({
                   <li key={meal.id}>
                     <div className="flex items-center gap-1 rounded-2xl border border-border bg-card p-3.5 pr-2 transition-all hover:border-primary/40 hover:shadow-sm">
                       <Link
-                        href={`/recipe/${meal.recipe_id}`}
+                        href={`/recipe/${meal.recipe_id}?meal=${meal.id}`}
                         className="flex min-w-0 flex-1 items-center gap-3 active:scale-[0.99]"
                       >
                         <span

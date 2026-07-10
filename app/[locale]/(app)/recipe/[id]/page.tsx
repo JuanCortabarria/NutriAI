@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { Screen } from "@/components/layout/screen";
 import { Disclaimer } from "@/components/disclaimer";
 import { MacroTiles } from "@/components/macros";
+import { MealActions } from "@/components/meal-actions";
 import { requireUser, createClient, getProfile } from "@/lib/supabase/server";
 import { allergenConflicts } from "@/lib/safety";
 import { recipeVisual } from "@/lib/recipe-visual";
@@ -35,15 +36,31 @@ const unitLabel = (unit: string) => (unit === "unit" ? "u" : unit);
 
 export default async function RecipePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ meal?: string }>;
 }) {
   const { locale, id } = await params;
+  const { meal: mealParam } = await searchParams;
   setRequestLocale(locale);
 
   await requireUser(locale);
   const profile = await getProfile();
   const supabase = await createClient();
+
+  // Meal context (when opened from this week's plan): enables rate + cooked.
+  type PlanMealContext = { id: string; rating: 1 | -1 | null; cooked: boolean };
+  let planMeal: PlanMealContext | null = null;
+  if (mealParam) {
+    const { data: mealData } = await supabase
+      .from("plan_meals")
+      .select("id, rating, cooked")
+      .eq("id", mealParam)
+      .eq("recipe_id", id)
+      .maybeSingle(); // RLS: owner only
+    planMeal = (mealData as PlanMealContext | null) ?? null;
+  }
 
   const { data } = await supabase
     .from("recipes")
@@ -128,6 +145,15 @@ export default async function RecipePage({
             </p>
           </div>
         </div>
+      ) : null}
+
+      {planMeal ? (
+        <MealActions
+          locale={locale}
+          planMealId={planMeal.id}
+          rating={planMeal.rating}
+          cooked={planMeal.cooked}
+        />
       ) : null}
 
       {hasMacros ? (

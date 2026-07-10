@@ -227,6 +227,10 @@
     "fat": "Fat",
     "aiBadge": "Created with AI · pending review",
     "reviewedBadge": "Reviewed",
+    "rateUp": "I liked it",
+    "rateDown": "Not for me",
+    "cooked": "I cooked it",
+    "cookedDone": "Cooked! ✅",
     "allergenAlertTitle": "Doesn't match your restrictions",
     "allergenAlertBody": "This recipe contains: {list}."
   },
@@ -241,7 +245,29 @@
     "goToPlan": "Go to my plan"
   },
   "checkin": {
-    "title": "Weekly check-in"
+    "title": "Weekly check-in",
+    "subtitle": "Tell us how your week went — it improves your next plan.",
+    "q_effort": "How much cooking effort did this week take?",
+    "effort_too_much": "Too much",
+    "effort_ok": "Just right",
+    "effort_want_more": "Want more",
+    "q_budget_fit": "How did the budget go?",
+    "budget_fit_over": "Went over",
+    "budget_fit_ok": "On target",
+    "budget_fit_under": "Under",
+    "q_variety": "And the variety of dishes?",
+    "variety_repetitive": "Repetitive",
+    "variety_ok": "Just right",
+    "variety_too_varied": "Too much",
+    "notesLabel": "Anything else you'd like to tell us? (optional)",
+    "notesPlaceholder": "E.g.: dinners were too big for me…",
+    "submit": "Save check-in",
+    "saved": "Check-in saved! We'll use it for your next week.",
+    "error": "We couldn't save. Please try again.",
+    "hint": "Your answers tune the next plan generation.",
+    "emptyTitle": "No week to review yet",
+    "emptyDescription": "Generate your plan first and come back at the end of the week.",
+    "goToPlan": "Go to my plan"
   },
   "profile": {
     "title": "Profile",
