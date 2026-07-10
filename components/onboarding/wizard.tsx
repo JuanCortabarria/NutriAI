@@ -95,6 +95,14 @@ function toggle<T>(set: T[], value: T): T[] {
   return set.includes(value) ? set.filter((v) => v !== value) : [...set, value];
 }
 
+/** Accent-insensitive lowercase for search ("Ñoquis" matches "noquis"). */
+function normalize(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "");
+}
+
 export function OnboardingWizard({
   locale,
   catalog,
@@ -119,6 +127,7 @@ export function OnboardingWizard({
   const [allergens, setAllergens] = useState<string[]>([]);
   const [dietType, setDietType] = useState("omnivore");
   const [dislikes, setDislikes] = useState<string[]>([]);
+  const [dislikeQuery, setDislikeQuery] = useState("");
   const [cookingTime, setCookingTime] = useState("medium");
   const [householdSize, setHouseholdSize] = useState(2);
   const [budget, setBudget] = useState("");
@@ -384,22 +393,73 @@ export function OnboardingWizard({
         </section>
       ) : null}
 
-      {/* Step 5 — dislikes */}
+      {/* Step 5 — dislikes (search over the catalog, spec §7) */}
       {step === 4 ? (
         <section className={sectionCls}>
           <h2 className="font-serif text-xl font-semibold">{t("s5Title")}</h2>
           <p className="text-sm text-muted-foreground">{t("s5Hint")}</p>
-          <div className="flex flex-wrap gap-2">
-            {catalog.map(({ slug, name }) => (
-              <Chip
-                key={slug}
-                selected={dislikes.includes(slug)}
-                onClick={() => setDislikes((d) => toggle(d, slug))}
-              >
-                {name}
-              </Chip>
-            ))}
-          </div>
+
+          <Input
+            value={dislikeQuery}
+            onChange={(e) => setDislikeQuery(e.target.value)}
+            placeholder={t("s5SearchPlaceholder")}
+            className="h-11"
+            aria-label={t("s5SearchPlaceholder")}
+          />
+
+          {dislikes.length > 0 ? (
+            <div className="space-y-1.5">
+              <p className={groupLabel}>
+                {t("s5Selected", { count: dislikes.length })}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {dislikes.map((slug) => (
+                  <Chip
+                    key={slug}
+                    danger
+                    selected
+                    onClick={() => setDislikes((d) => toggle(d, slug))}
+                  >
+                    {catalog.find((c) => c.slug === slug)?.name ?? slug} ✕
+                  </Chip>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {(() => {
+            const q = normalize(dislikeQuery.trim());
+            const matches = (
+              q.length > 0
+                ? catalog.filter(
+                    (c) =>
+                      normalize(c.name).includes(q) || c.slug.includes(q),
+                  )
+                : catalog
+            )
+              .filter((c) => !dislikes.includes(c.slug))
+              .slice(0, 24);
+            if (q.length > 0 && matches.length === 0) {
+              return (
+                <p className="text-sm text-muted-foreground">
+                  {t("s5NoResults")}
+                </p>
+              );
+            }
+            return (
+              <div className="flex flex-wrap gap-2">
+                {matches.map(({ slug, name }) => (
+                  <Chip
+                    key={slug}
+                    selected={false}
+                    onClick={() => setDislikes((d) => toggle(d, slug))}
+                  >
+                    {name}
+                  </Chip>
+                ))}
+              </div>
+            );
+          })()}
         </section>
       ) : null}
 
