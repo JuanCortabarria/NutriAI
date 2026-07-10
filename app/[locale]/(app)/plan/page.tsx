@@ -23,7 +23,12 @@ type MealRow = {
   slot: string;
   servings: number;
   recipe_id: string;
-  recipes: { id: string; title: string; prep_minutes: number } | null;
+  recipes: {
+    id: string;
+    title: string;
+    prep_minutes: number;
+    kcal_per_serving: number | null;
+  } | null;
 };
 type PlanRow = { id: string; plan_meals: MealRow[] };
 
@@ -59,7 +64,7 @@ export default async function PlanPage({
   const { data } = await supabase
     .from("plans")
     .select(
-      "id, plan_meals(day, slot, servings, recipe_id, recipes(id, title, prep_minutes))",
+      "id, plan_meals(day, slot, servings, recipe_id, recipes(id, title, prep_minutes, kcal_per_serving))",
     )
     .eq("user_id", user.id)
     .eq("week_start", toDateString(weekStart))
@@ -90,6 +95,13 @@ export default async function PlanPage({
   const generateAi = generateAiWeek.bind(null, locale);
   const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);
 
+  const rangeFmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" });
+  const weekRange = `${rangeFmt.format(weekStart)} – ${rangeFmt.format(addDays(weekStart, 6))}`;
+  const greeting = profile?.first_name
+    ? t("plan.greeting", { name: profile.first_name })
+    : undefined;
+  const headerDescription = `${t("plan.weekLabel")} · ${weekRange}`;
+
   const errorBanner = genError ? (
     <div
       role="alert"
@@ -103,7 +115,11 @@ export default async function PlanPage({
   if (!plan || plan.plan_meals.length === 0) {
     return (
       <Screen>
-        <PageHeader title={t("plan.title")} description={t("plan.weekLabel")} />
+        <PageHeader
+          title={t("plan.title")}
+          eyebrow={greeting}
+          description={headerDescription}
+        />
         {errorBanner}
         <EmptyState
           icon={CalendarDays}
@@ -159,11 +175,43 @@ export default async function PlanPage({
       ),
   })).filter((d) => d.meals.length > 0);
 
+  // Per-person daily kcal (estimated) — only when every meal has catalog-
+  // computed kcal; we never display invented numbers.
+  const dayKcal = new Map<number, number | null>();
+  for (const { day, meals } of days) {
+    let sum = 0;
+    let complete = meals.length > 0;
+    for (const meal of meals) {
+      const kcal = meal.recipes?.kcal_per_serving;
+      if (kcal == null) {
+        complete = false;
+        break;
+      }
+      sum += kcal;
+    }
+    dayKcal.set(day, complete ? sum : null);
+  }
+  const kcalDays = [...dayKcal.values()].filter((v): v is number => v != null);
+  const avgKcal = kcalDays.length
+    ? Math.round(kcalDays.reduce((a, b) => a + b, 0) / kcalDays.length / 10) * 10
+    : null;
+
+  const summary = [
+    { emoji: "🍽️", value: String(plan.plan_meals.length), label: t("plan.summaryMeals") },
+    { emoji: "🔥", value: avgKcal ? String(avgKcal) : "—", label: t("plan.summaryAvg") },
+    {
+      emoji: "🎯",
+      value: profile?.calorie_target ? String(profile.calorie_target) : "—",
+      label: t("plan.summaryTarget"),
+    },
+  ];
+
   return (
     <Screen>
       <PageHeader
         title={t("plan.title")}
-        description={t("plan.weekLabel")}
+        eyebrow={greeting}
+        description={headerDescription}
         action={
           aiEnabled ? (
             <form action={generateAi}>
@@ -181,6 +229,26 @@ export default async function PlanPage({
 
       {errorBanner}
 
+      {/* Week summary */}
+      <div className="animate-in fade-in slide-in-from-bottom-2 grid grid-cols-3 gap-2">
+        {summary.map((tile) => (
+          <div
+            key={tile.label}
+            className="rounded-2xl border border-border bg-card px-2 py-3 text-center"
+          >
+            <p className="text-lg font-semibold tabular-nums text-foreground">
+              <span className="mr-1 text-base" aria-hidden>
+                {tile.emoji}
+              </span>
+              {tile.value}
+            </p>
+            <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">
+              {tile.label}
+            </p>
+          </div>
+        ))}
+      </div>
+
       <div className="flex flex-col gap-6">
         {days.map(({ day, date, meals }, index) => (
           <section
@@ -188,13 +256,18 @@ export default async function PlanPage({
             className="animate-in fade-in slide-in-from-bottom-2 flex flex-col gap-2.5"
             style={{ animationDelay: `${index * 70}ms`, animationFillMode: "both" }}
           >
-            <div className="flex items-center gap-2 px-1">
+            <div className="sticky top-0 z-20 -mx-5 flex items-center gap-2 border-b border-border/60 bg-background/95 px-6 py-2 backdrop-blur-sm">
               <h2 className="text-sm font-semibold capitalize text-foreground">
                 {dayFormat.format(date)}
               </h2>
               {day === today ? (
                 <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
                   {t("plan.today")}
+                </span>
+              ) : null}
+              {dayKcal.get(day) != null ? (
+                <span className="ml-auto text-xs font-medium tabular-nums text-muted-foreground">
+                  {t("plan.dayKcal", { kcal: dayKcal.get(day) as number })}
                 </span>
               ) : null}
             </div>
@@ -226,9 +299,16 @@ export default async function PlanPage({
                           {meal.recipes?.title}
                         </p>
                         {meal.recipes ? (
-                          <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-                            <Clock className="size-3.5" aria-hidden />
-                            {meal.recipes.prep_minutes} min
+                          <p className="mt-0.5 flex items-center gap-2.5 text-xs text-muted-foreground">
+                            <span className="flex items-center gap-1">
+                              <Clock className="size-3.5" aria-hidden />
+                              {meal.recipes.prep_minutes} min
+                            </span>
+                            {meal.recipes.kcal_per_serving ? (
+                              <span className="tabular-nums">
+                                {meal.recipes.kcal_per_serving} kcal
+                              </span>
+                            ) : null}
                           </p>
                         ) : null}
                       </div>

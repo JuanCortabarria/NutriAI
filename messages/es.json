@@ -46,7 +46,12 @@
   },
   "plan": {
     "title": "Tu plan",
+    "greeting": "Hola, {name} 👋",
     "weekLabel": "Esta semana",
+    "summaryMeals": "comidas",
+    "summaryAvg": "kcal/día (est.)",
+    "summaryTarget": "meta kcal",
+    "dayKcal": "~{kcal} kcal",
     "emptyTitle": "Todavía no generaste tu plan",
     "emptyDescription": "Cargá una semana de ejemplo para ver cómo se ve tu plan con recetas.",
     "loadSample": "Cargar semana de ejemplo",

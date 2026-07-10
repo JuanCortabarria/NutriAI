@@ -46,7 +46,12 @@
   },
   "plan": {
     "title": "Your plan",
+    "greeting": "Hi, {name} 👋",
     "weekLabel": "This week",
+    "summaryMeals": "meals",
+    "summaryAvg": "kcal/day (est.)",
+    "summaryTarget": "kcal target",
+    "dayKcal": "~{kcal} kcal",
     "emptyTitle": "You haven't generated a plan yet",
     "emptyDescription": "Load a sample week to see how your plan looks with recipes.",
     "loadSample": "Load a sample week",
