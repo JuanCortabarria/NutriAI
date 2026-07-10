@@ -44,7 +44,7 @@ npx supabase db push # apply migrations
 - [x] 4. Generation pipeline (`lib/ai/*`) + validator fixture tests _(live LLM call pending a real `ANTHROPIC_API_KEY` in `.env.local`)_
 - [ ] 5. Plan + Recipe screens
 - [ ] 6. Grocery builder + tests → Groceries screen (offline-capable)
-- [ ] 7. Meal swap flow
+- [x] 7. Meal swap flow _(bank-first done; "sorprendeme" AI option pending `ANTHROPIC_API_KEY`)_
 - [ ] 8. Ratings, weekly check-in, preference memory, bank promotion cron
 - [ ] 9. Legal, error/empty states, PostHog, Sentry, Playwright smoke
 - [ ] 10. Private beta (15–25 testers) — monitor bad-output log, week-2 retention ≥40%

@@ -33,6 +33,52 @@ export async function generateAiWeek(locale: string) {
 }
 
 /**
+ * Swap one meal for a bank alternative (spec §5.1 swap, bank-first — zero
+ * LLM cost). Server-side re-checks (never trust the client): the meal is the
+ * user's own (RLS), the recipe matches slot+language, and it passes
+ * recipeIsSafe (rule #1 — an unsafe swap is never stored).
+ */
+export async function swapMeal(
+  locale: string,
+  planMealId: string,
+  newRecipeId: string,
+) {
+  await requireUser(locale);
+  const profile = await getProfile();
+  if (!profile) return;
+
+  const supabase = await createClient();
+  const { data: meal } = await supabase
+    .from("plan_meals")
+    .select("id, slot, recipe_id")
+    .eq("id", planMealId)
+    .maybeSingle(); // RLS: only the owner's meals are visible
+  if (!meal || meal.recipe_id === newRecipeId) return;
+
+  const { data: recipe } = await supabase
+    .from("recipes")
+    .select("id, slot, language, allergens, diet_tags")
+    .eq("id", newRecipeId)
+    .maybeSingle();
+  if (!recipe || recipe.slot !== meal.slot || recipe.language !== locale) return;
+  if (
+    !recipeIsSafe(profile, {
+      allergens: recipe.allergens ?? [],
+      diet_tags: recipe.diet_tags ?? [],
+    })
+  ) {
+    console.error("[swap] blocked unsafe swap attempt:", newRecipeId);
+    return;
+  }
+
+  await supabase
+    .from("plan_meals")
+    .update({ recipe_id: newRecipeId, is_leftover: false })
+    .eq("id", planMealId);
+  revalidatePath(`/${locale}/plan`);
+}
+
+/**
  * Demo stand-in for the (Phase 4) AI generation pipeline: builds a 7-day plan
  * for the current user from bank recipes in their language, honoring the
  * user's meals, allergens and diet (rule #1: safety enforced in code) and the

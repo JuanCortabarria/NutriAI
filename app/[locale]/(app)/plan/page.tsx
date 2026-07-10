@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CalendarDays, ChevronRight, Clock } from "lucide-react";
+import { CalendarDays, Clock } from "lucide-react";
+import { SwapMealSheet } from "@/components/swap-meal-sheet";
 import { Link } from "@/i18n/navigation";
 import { Screen } from "@/components/layout/screen";
 import { PageHeader } from "@/components/layout/page-header";
@@ -19,6 +20,7 @@ import { createDemoPlan, generateAiWeek } from "./actions";
 const SLOT_ORDER = ["breakfast", "lunch", "dinner", "snack"] as const;
 
 type MealRow = {
+  id: string;
   day: number;
   slot: string;
   servings: number;
@@ -64,7 +66,7 @@ export default async function PlanPage({
   const { data } = await supabase
     .from("plans")
     .select(
-      "id, plan_meals(day, slot, servings, recipe_id, recipes(id, title, prep_minutes, kcal_per_serving))",
+      "id, plan_meals(id, day, slot, servings, recipe_id, recipes(id, title, prep_minutes, kcal_per_serving))",
     )
     .eq("user_id", user.id)
     .eq("week_start", toDateString(weekStart))
@@ -77,9 +79,10 @@ export default async function PlanPage({
     .eq("language", locale)
     .in("status", ["approved", "candidate"])
     .order("prep_minutes", { ascending: true })
-    .limit(16);
-  // Recommendations honor the same safety rules as the plan itself.
-  const recommended = ((recData ?? []) as (RecipeCardData & { allergens: string[] })[])
+    .limit(40);
+  // Recommendations and swap alternatives honor the same safety rules as the
+  // plan itself (rule #1).
+  const safeBank = ((recData ?? []) as (RecipeCardData & { allergens: string[] })[])
     .filter((r) =>
       profile
         ? recipeIsSafe(profile, {
@@ -87,8 +90,14 @@ export default async function PlanPage({
             diet_tags: r.diet_tags ?? [],
           })
         : true,
-    )
-    .slice(0, 8);
+    );
+  const recommended = safeBank.slice(0, 8);
+  const alternativesBySlot = new Map<string, typeof safeBank>();
+  for (const r of safeBank) {
+    const list = alternativesBySlot.get(r.slot) ?? [];
+    if (list.length < 6) list.push(r);
+    alternativesBySlot.set(r.slot, list);
+  }
 
   const t = t0;
   const loadSample = createDemoPlan.bind(null, locale);
@@ -278,45 +287,59 @@ export default async function PlanPage({
                   meal.slot,
                   meal.recipes?.title ?? "",
                 );
+                const alternatives = (alternativesBySlot.get(meal.slot) ?? [])
+                  .filter((a) => a.id !== meal.recipe_id)
+                  .slice(0, 3)
+                  .map((a) => ({
+                    id: a.id,
+                    title: a.title,
+                    slot: a.slot,
+                    prep_minutes: a.prep_minutes,
+                    kcal_per_serving: a.kcal_per_serving,
+                  }));
                 return (
-                  <li key={`${day}-${meal.slot}`}>
-                    <Link
-                      href={`/recipe/${meal.recipe_id}`}
-                      className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3.5 transition-all hover:border-primary/40 hover:shadow-sm active:scale-[0.99]"
-                    >
-                      <span
-                        className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl"
-                        style={{ backgroundImage: gradient }}
-                        aria-hidden
+                  <li key={meal.id}>
+                    <div className="flex items-center gap-1 rounded-2xl border border-border bg-card p-3.5 pr-2 transition-all hover:border-primary/40 hover:shadow-sm">
+                      <Link
+                        href={`/recipe/${meal.recipe_id}`}
+                        className="flex min-w-0 flex-1 items-center gap-3 active:scale-[0.99]"
                       >
-                        {emoji}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-muted-foreground">
-                          {t(`slots.${meal.slot}`)}
-                        </p>
-                        <p className="truncate font-medium text-foreground">
-                          {meal.recipes?.title}
-                        </p>
-                        {meal.recipes ? (
-                          <p className="mt-0.5 flex items-center gap-2.5 text-xs text-muted-foreground">
-                            <span className="flex items-center gap-1">
-                              <Clock className="size-3.5" aria-hidden />
-                              {meal.recipes.prep_minutes} min
-                            </span>
-                            {meal.recipes.kcal_per_serving ? (
-                              <span className="tabular-nums">
-                                {meal.recipes.kcal_per_serving} kcal
+                        <span
+                          className="flex size-12 shrink-0 items-center justify-center rounded-xl text-2xl"
+                          style={{ backgroundImage: gradient }}
+                          aria-hidden
+                        >
+                          {emoji}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-xs font-medium text-muted-foreground">
+                            {t(`slots.${meal.slot}`)}
+                          </span>
+                          <span className="block truncate font-medium text-foreground">
+                            {meal.recipes?.title}
+                          </span>
+                          {meal.recipes ? (
+                            <span className="mt-0.5 flex items-center gap-2.5 text-xs text-muted-foreground">
+                              <span className="flex items-center gap-1">
+                                <Clock className="size-3.5" aria-hidden />
+                                {meal.recipes.prep_minutes} min
                               </span>
-                            ) : null}
-                          </p>
-                        ) : null}
-                      </div>
-                      <ChevronRight
-                        className="size-5 shrink-0 text-muted-foreground"
-                        aria-hidden
+                              {meal.recipes.kcal_per_serving ? (
+                                <span className="tabular-nums">
+                                  {meal.recipes.kcal_per_serving} kcal
+                                </span>
+                              ) : null}
+                            </span>
+                          ) : null}
+                        </span>
+                      </Link>
+                      <SwapMealSheet
+                        locale={locale}
+                        planMealId={meal.id}
+                        slotLabel={t(`slots.${meal.slot}`)}
+                        alternatives={alternatives}
                       />
-                    </Link>
+                    </div>
                   </li>
                 );
               })}

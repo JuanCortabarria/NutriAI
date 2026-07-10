@@ -69,6 +69,12 @@
     "vegan": "Vegano",
     "pescatarian": "Pescetariano"
   },
+  "swap": {
+    "button": "Cambiar comida",
+    "title": "Cambiar {slot}",
+    "empty": "Todavía no hay alternativas seguras para esta franja.",
+    "success": "¡Comida cambiada!"
+  },
   "slots": {
     "breakfast": "Desayuno",
     "lunch": "Almuerzo",

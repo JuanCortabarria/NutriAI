@@ -69,6 +69,12 @@
     "vegan": "Vegan",
     "pescatarian": "Pescatarian"
   },
+  "swap": {
+    "button": "Swap meal",
+    "title": "Swap {slot}",
+    "empty": "No safe alternatives for this slot yet.",
+    "success": "Meal swapped!"
+  },
   "slots": {
     "breakfast": "Breakfast",
     "lunch": "Lunch",
