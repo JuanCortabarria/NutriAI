@@ -1,1 +1,240 @@
-slug,name_es,name_en,aisle,default_unit,allergens,diet_flags,kcal_per_100,protein_per_100,carbs_per_100,fat_per_100,price_tier,is_pantry_staple
+slug,name_es,name_en,aisle,default_unit,allergens,diet_flags,kcal_per_100,protein_per_100,carbs_per_100,fat_per_100,fiber_per_100,grams_per_unit,price_tier,is_pantry_staple
+banana,Banana,Banana,verduleria,unit,{},{},89,1.1,23,0.3,2.6,120,1,false
+manzana,Manzana,Apple,verduleria,unit,{},{},52,0.3,14,0.2,2.4,150,1,false
+naranja,Naranja,Orange,verduleria,unit,{},{},47,0.9,12,0.1,2.4,180,1,false
+mandarina,Mandarina,Tangerine,verduleria,unit,{},{},53,0.8,13,0.3,1.8,100,1,false
+limon,Limón,Lemon,verduleria,unit,{},{},29,1.1,9,0.3,2.8,100,1,false
+pera,Pera,Pear,verduleria,unit,{},{},57,0.4,15,0.1,3.1,160,1,false
+durazno,Durazno,Peach,verduleria,unit,{},{},39,0.9,10,0.3,1.5,150,2,false
+ciruela,Ciruela,Plum,verduleria,unit,{},{},46,0.7,11,0.3,1.4,60,2,false
+uva,Uvas,Grapes,verduleria,g,{},{},69,0.7,18,0.2,0.9,,2,false
+frutilla,Frutillas,Strawberries,verduleria,g,{},{},32,0.7,8,0.3,2,,2,false
+kiwi,Kiwi,Kiwi,verduleria,unit,{},{},61,1.1,15,0.5,3,75,2,false
+anana,Ananá,Pineapple,verduleria,g,{},{},50,0.5,13,0.1,1.4,,2,false
+melon,Melón,Melon,verduleria,g,{},{},34,0.8,8,0.2,0.9,,2,false
+sandia,Sandía,Watermelon,verduleria,g,{},{},30,0.6,8,0.2,0.4,,1,false
+pomelo,Pomelo,Grapefruit,verduleria,unit,{},{},42,0.8,11,0.1,1.6,250,1,false
+palta,Palta,Avocado,verduleria,unit,{},{},160,2,9,15,6.7,200,2,false
+arandanos,Arándanos,Blueberries,verduleria,g,{},{},57,0.7,14,0.3,2.4,,3,false
+papa,Papa,Potato,verduleria,unit,{},{},77,2,17,0.1,2.1,150,1,false
+batata,Batata,Sweet potato,verduleria,unit,{},{},86,1.6,20,0.1,3,200,1,false
+cebolla,Cebolla,Onion,verduleria,unit,{},{},40,1.1,9,0.1,1.7,100,1,false
+cebolla-morada,Cebolla morada,Red onion,verduleria,unit,{},{},40,1.1,9,0.1,1.7,100,1,false
+cebolla-de-verdeo,Cebolla de verdeo,Scallion,verduleria,unit,{},{},32,1.8,7,0.2,2.6,30,1,false
+ajo,Ajo,Garlic,verduleria,g,{},{},149,6.4,33,0.5,2.1,,1,false
+zanahoria,Zanahoria,Carrot,verduleria,unit,{},{},41,0.9,10,0.2,2.8,80,1,false
+tomate,Tomate,Tomato,verduleria,unit,{},{},18,0.9,3.9,0.2,1.2,120,1,false
+tomate-cherry,Tomates cherry,Cherry tomatoes,verduleria,g,{},{},18,0.9,3.9,0.2,1.2,,2,false
+tomate-perita,Tomate perita,Plum tomato,verduleria,unit,{},{},18,0.9,3.9,0.2,1.2,100,1,false
+lechuga,Lechuga,Lettuce,verduleria,unit,{},{},15,1.4,2.9,0.2,1.3,300,1,false
+rucula,Rúcula,Arugula,verduleria,g,{},{},25,2.6,3.7,0.7,1.6,,2,false
+espinaca,Espinaca,Spinach,verduleria,g,{},{},23,2.9,3.6,0.4,2.2,,1,false
+acelga,Acelga,Swiss chard,verduleria,g,{},{},19,1.8,3.7,0.2,1.6,,1,false
+repollo,Repollo,Cabbage,verduleria,g,{},{},25,1.3,6,0.1,2.5,,1,false
+repollo-colorado,Repollo colorado,Red cabbage,verduleria,g,{},{},31,1.4,7,0.2,2.1,,1,false
+zapallo-anco,Zapallo anco,Butternut squash,verduleria,g,{},{},45,1,12,0.1,2,,1,false
+zapallito,Zapallito,Round zucchini,verduleria,unit,{},{},17,1.2,3.1,0.3,1.1,200,1,false
+zucchini,Zucchini,Zucchini,verduleria,unit,{},{},17,1.2,3.1,0.3,1,200,1,false
+berenjena,Berenjena,Eggplant,verduleria,unit,{},{},25,1,6,0.2,3,250,1,false
+morron-rojo,Morrón rojo,Red bell pepper,verduleria,unit,{},{},31,1,6,0.3,2.1,120,2,false
+morron-verde,Morrón verde,Green bell pepper,verduleria,unit,{},{},20,0.9,4.6,0.2,1.7,120,1,false
+pepino,Pepino,Cucumber,verduleria,unit,{},{},15,0.7,3.6,0.1,0.5,200,1,false
+apio,Apio,Celery,verduleria,g,{},{},16,0.7,3,0.2,1.6,,1,false
+puerro,Puerro,Leek,verduleria,unit,{},{},61,1.5,14,0.3,1.8,90,1,false
+brocoli,Brócoli,Broccoli,verduleria,g,{},{},34,2.8,7,0.4,2.6,,2,false
+coliflor,Coliflor,Cauliflower,verduleria,g,{},{},25,1.9,5,0.3,2,,1,false
+chauchas,Chauchas,Green beans,verduleria,g,{},{},31,1.8,7,0.2,2.7,,1,false
+arvejas-frescas,Arvejas frescas,Fresh peas,verduleria,g,{},{},81,5.4,14,0.4,5.7,,2,false
+choclo,Choclo,Corn on the cob,verduleria,unit,{},{},86,3.3,19,1.4,2,150,1,false
+remolacha,Remolacha,Beet,verduleria,unit,{},{},43,1.6,10,0.2,2.8,100,1,false
+champinones,Champiñones,Mushrooms,verduleria,g,{},{},22,3.1,3.3,0.3,1,,2,false
+perejil,Perejil,Parsley,verduleria,g,{},{},36,3,6,0.8,3.3,,1,false
+cilantro,Cilantro,Cilantro,verduleria,g,{},{},23,2.1,3.7,0.5,2.8,,1,false
+albahaca,Albahaca,Basil,verduleria,g,{},{},23,3.2,2.7,0.6,1.6,,2,false
+jengibre,Jengibre,Ginger,verduleria,g,{},{},80,1.8,18,0.8,2,,2,false
+hinojo,Hinojo,Fennel,verduleria,unit,{},{},31,1.2,7,0.2,3.1,250,1,false
+alcaucil,Alcaucil,Artichoke,verduleria,unit,{},{},47,3.3,11,0.2,5.4,120,2,false
+esparragos,Espárragos,Asparagus,verduleria,g,{},{},20,2.2,3.9,0.1,2.1,,3,false
+kale,Kale,Kale,verduleria,g,{},{},49,4.3,9,0.9,3.6,,2,false
+mandioca,Mandioca,Cassava,verduleria,g,{},{},160,1.4,38,0.3,1.8,,1,false
+radicheta,Radicheta,Chicory greens,verduleria,g,{},{},23,1.7,4.7,0.3,4,,1,false
+pechuga-pollo,Pechuga de pollo,Chicken breast,carniceria,g,{},{meat},165,31,0,3.6,0,,2,false
+pata-muslo,Pata y muslo de pollo,Chicken leg quarters,carniceria,g,{},{meat},214,17,0,16,0,,1,false
+pollo-entero,Pollo entero,Whole chicken,carniceria,g,{},{meat},215,18,0,15,0,,1,false
+carne-picada,Carne picada,Ground beef,carniceria,g,{},{meat},250,26,0,15,0,,2,false
+nalga,Nalga,Beef round,carniceria,g,{},{meat},155,28,0,4.5,0,,2,false
+cuadril,Cuadril,Rump steak,carniceria,g,{},{meat},160,27,0,5.5,0,,2,false
+lomo,Lomo,Beef tenderloin,carniceria,g,{},{meat},158,26,0,6,0,,3,false
+asado,Asado de tira,Short ribs,carniceria,g,{},{meat},290,19,0,24,0,,2,false
+vacio,Vacío,Flank steak,carniceria,g,{},{meat},210,23,0,13,0,,2,false
+matambre,Matambre,Rose meat,carniceria,g,{},{meat},230,22,0,16,0,,2,false
+osobuco,Osobuco,Beef shank,carniceria,g,{},{meat},150,26,0,5,0,,1,false
+falda,Falda,Beef brisket,carniceria,g,{},{meat},280,18,0,23,0,,1,false
+bondiola,Bondiola de cerdo,Pork shoulder,carniceria,g,{},{meat},240,19,0,18,0,,2,false
+costilla-cerdo,Costillas de cerdo,Pork ribs,carniceria,g,{},{meat},277,17,0,23,0,,2,false
+carre-cerdo,Carré de cerdo,Pork loin,carniceria,g,{},{meat},170,27,0,7,0,,2,false
+higado,Hígado,Beef liver,carniceria,g,{},{meat},135,20,3.9,3.6,0,,1,false
+chorizo,Chorizo,Chorizo sausage,carniceria,g,{},{meat},300,14,2,26,0,,2,false
+morcilla,Morcilla,Blood sausage,carniceria,g,{gluten},{meat},240,13,3,19,0,,1,false
+salchicha-parrillera,Salchicha parrillera,BBQ sausage,carniceria,g,{soy},{meat},290,13,3,25,0,,2,false
+merluza,Merluza,Hake,pescaderia,g,{fish},{fish},82,17,0,1.3,0,,2,false
+salmon,Salmón,Salmon,pescaderia,g,{fish},{fish},208,20,0,13,0,,3,false
+atun-fresco,Atún fresco,Fresh tuna,pescaderia,g,{fish},{fish},144,23,0,4.9,0,,3,false
+pejerrey,Pejerrey,Silverside fish,pescaderia,g,{fish},{fish},95,18,0,2.5,0,,2,false
+brotola,Brótola,Codling,pescaderia,g,{fish},{fish},85,18,0,1.2,0,,2,false
+trucha,Trucha,Trout,pescaderia,g,{fish},{fish},148,21,0,6.6,0,,3,false
+abadejo,Abadejo,Pollock,pescaderia,g,{fish},{fish},92,20,0,1,0,,2,false
+calamar,Calamar,Squid,pescaderia,g,{shellfish},{fish},92,16,3.1,1.4,0,,2,false
+camarones,Camarones,Shrimp,pescaderia,g,{shellfish},{fish},99,24,0.2,0.3,0,,3,false
+mejillones,Mejillones,Mussels,pescaderia,g,{shellfish},{fish},86,12,3.7,2.2,0,,2,false
+kanikama,Kanikama,Surimi sticks,pescaderia,g,"{fish,gluten,egg}",{fish},95,8,15,0.4,0,,2,false
+jamon-cocido,Jamón cocido,Cooked ham,fiambreria,g,{},{meat},110,18,1.5,3.5,0,,2,false
+jamon-crudo,Jamón crudo,Cured ham,fiambreria,g,{},{meat},250,25,0.3,16,0,,3,false
+salame,Salame,Salami,fiambreria,g,{},{meat},336,22,1.2,26,0,,2,false
+mortadela,Mortadela,Mortadella,fiambreria,g,{soy},{meat},311,16,3,25,0,,1,false
+roast-beef,Roast beef,Roast beef,fiambreria,g,{},{meat},120,21,0.5,3.5,0,,2,false
+panceta,Panceta,Bacon,fiambreria,g,{},{meat},458,12,1.4,45,0,,2,false
+queso-de-maquina,Queso de máquina,Deli cheese slices,fiambreria,g,"{lactose,milk-protein}",{dairy},280,17,2,22,0,,2,false
+pastron,Pastrón,Pastrami,fiambreria,g,{},{meat},130,20,2,4.5,0,,3,false
+lomito-ahumado,Lomito ahumado,Smoked pork loin,fiambreria,g,{},{meat},120,20,1,4,0,,3,false
+leche,Leche,Milk,lacteos,ml,"{lactose,milk-protein}",{dairy},42,3.4,5,1,0,,1,false
+leche-descremada,Leche descremada,Skim milk,lacteos,ml,"{lactose,milk-protein}",{dairy},35,3.4,5,0.1,0,,1,false
+yogur-natural,Yogur natural,Plain yogurt,lacteos,g,"{lactose,milk-protein}",{dairy},61,3.5,4.7,3.3,0,,2,false
+yogur-griego,Yogur griego,Greek yogurt,lacteos,g,"{lactose,milk-protein}",{dairy},97,9,3.9,5,0,,3,false
+yogur-bebible,Yogur bebible,Drinkable yogurt,lacteos,ml,"{lactose,milk-protein}",{dairy},75,2.8,12,1.5,0,,2,false
+queso-cremoso,Queso cremoso,Soft cheese,lacteos,g,"{lactose,milk-protein}",{dairy},300,18,3,24,0,,2,false
+queso-port-salut,Queso port salut,Port salut cheese,lacteos,g,"{lactose,milk-protein}",{dairy},310,21,1.5,25,0,,2,false
+queso-rallado,Queso rallado,Grated hard cheese,lacteos,g,"{lactose,milk-protein}",{dairy},420,38,3,29,0,,3,false
+queso-untable,Queso untable,Cream cheese,lacteos,g,"{lactose,milk-protein}",{dairy},240,7,4,22,0,,2,false
+muzzarella,Muzzarella,Mozzarella,lacteos,g,"{lactose,milk-protein}",{dairy},280,22,2.2,21,0,,2,false
+ricota,Ricota,Ricotta,lacteos,g,"{lactose,milk-protein}",{dairy},174,11,3,13,0,,2,false
+manteca,Manteca,Butter,lacteos,g,"{lactose,milk-protein}",{dairy},717,0.9,0.1,81,0,,2,false
+crema-de-leche,Crema de leche,Heavy cream,lacteos,ml,"{lactose,milk-protein}",{dairy},340,2.1,2.8,36,0,,2,false
+dulce-de-leche,Dulce de leche,Dulce de leche,lacteos,g,"{lactose,milk-protein}",{dairy},315,6.8,55,7,0,,2,false
+leche-en-polvo,Leche en polvo,Powdered milk,lacteos,g,"{lactose,milk-protein}",{dairy},496,26,38,26,0,,2,false
+huevo,Huevo,Egg,almacen,unit,{egg},{egg},155,13,1.1,11,0,50,1,false
+arroz,Arroz,Rice,almacen,g,{},{},130,2.7,28,0.3,0.4,,1,false
+arroz-integral,Arroz integral,Brown rice,almacen,g,{},{},111,2.6,23,0.9,1.8,,1,false
+fideos,Fideos,Pasta,almacen,g,{gluten},{},158,6,31,0.9,1.8,,1,false
+fideos-integrales,Fideos integrales,Whole-wheat pasta,almacen,g,{gluten},{},150,6.5,30,1.1,4.5,,2,false
+noquis,Ñoquis,Gnocchi,almacen,g,{gluten},{},130,3.5,28,0.4,1.5,,2,false
+polenta,Polenta,Polenta,almacen,g,{},{},360,7,77,1.2,3.5,,1,false
+quinoa,Quinoa,Quinoa,almacen,g,{},{},368,14,64,6,7,,3,false
+lenteja,Lentejas,Lentils,almacen,g,{},{},116,9,20,0.4,7.9,,1,false
+garbanzo,Garbanzos,Chickpeas,almacen,g,{},{},164,8.9,27,2.6,7.6,,1,false
+poroto-negro,Porotos negros,Black beans,almacen,g,{},{},132,8.9,24,0.5,8.7,,1,false
+poroto-alubia,Porotos alubia,White beans,almacen,g,{},{},140,9.7,25,0.5,6.3,,1,false
+arveja-seca,Arvejas secas,Split peas,almacen,g,{},{},118,8.3,21,0.4,8.3,,1,false
+soja-texturizada,Soja texturizada,Textured soy protein,almacen,g,{soy},{},330,52,30,1.2,17,,1,false
+avena,Avena,Oats,almacen,g,{gluten},{},389,17,66,7,10.6,,1,false
+trigo-burgol,Trigo burgol,Bulgur wheat,almacen,g,{gluten},{},342,12,76,1.3,12.5,,1,false
+couscous,Cuscús,Couscous,almacen,g,{gluten},{},376,13,77,0.6,5,,2,false
+harina-000,Harina 000,All-purpose flour,almacen,g,{gluten},{},364,10,76,1,2.7,,1,true
+harina-integral,Harina integral,Whole-wheat flour,almacen,g,{gluten},{},340,13,72,2.5,10.7,,1,true
+fecula-de-maiz,Fécula de maíz,Cornstarch,almacen,g,{},{},381,0.3,91,0.1,0.9,,1,true
+levadura,Levadura seca,Dry yeast,almacen,g,{},{},325,40,41,7.6,27,,1,true
+polvo-de-hornear,Polvo de hornear,Baking powder,almacen,g,{},{},53,0,28,0,0.2,,1,true
+bicarbonato,Bicarbonato de sodio,Baking soda,almacen,g,{},{},0,0,0,0,0,,1,true
+pan-rallado,Pan rallado,Breadcrumbs,almacen,g,{gluten},{},395,13,72,5.3,4.5,,1,true
+aceite,Aceite,Oil,almacen,ml,{},{},884,0,0,100,0,,1,true
+aceite-oliva,Aceite de oliva,Olive oil,almacen,ml,{},{},884,0,0,100,0,,3,true
+vinagre,Vinagre,Vinegar,almacen,ml,{},{},18,0,0.9,0,0,,1,true
+aceto-balsamico,Aceto balsámico,Balsamic vinegar,almacen,ml,{},{},88,0.5,17,0,0,,3,true
+sal,Sal,Salt,almacen,g,{},{},0,0,0,0,0,,1,true
+pimienta,Pimienta negra,Black pepper,almacen,g,{},{},251,10,64,3.3,25,,1,true
+oregano,Orégano,Oregano,almacen,g,{},{},265,9,69,4.3,42.5,,1,true
+pimenton,Pimentón,Paprika,almacen,g,{},{},282,14,54,13,34.9,,1,true
+comino,Comino,Cumin,almacen,g,{},{},375,18,44,22,10.5,,1,true
+laurel,Laurel,Bay leaves,almacen,g,{},{},313,7.6,75,8.4,26.3,,1,true
+ajo-en-polvo,Ajo en polvo,Garlic powder,almacen,g,{},{},331,17,73,0.7,9,,1,true
+curry,Curry en polvo,Curry powder,almacen,g,{},{},325,14,56,14,53.2,,2,true
+canela,Canela,Cinnamon,almacen,g,{},{},247,4,81,1.2,53.1,,2,true
+esencia-vainilla,Esencia de vainilla,Vanilla extract,almacen,ml,{},{},288,0.1,13,0.1,0,,2,true
+mostaza,Mostaza,Mustard,almacen,g,{},{},66,4.4,5.8,3.3,3.3,,1,false
+mayonesa,Mayonesa,Mayonnaise,almacen,g,"{egg,soy}",{egg},680,1,2.5,74,0,,2,false
+ketchup,Ketchup,Ketchup,almacen,g,{},{},112,1.2,26,0.3,0.3,,1,false
+salsa-de-soja,Salsa de soja,Soy sauce,almacen,ml,"{soy,gluten}",{},53,8,4.9,0.6,0.8,,2,false
+tomate-triturado,Tomate triturado,Crushed tomato,almacen,g,{},{},32,1.6,7,0.3,1.9,,1,false
+extracto-de-tomate,Extracto de tomate,Tomato paste,almacen,g,{},{},82,4.3,19,0.5,4.1,,1,false
+atun-lata,Atún en lata,Canned tuna,almacen,g,{fish},{fish},116,26,0,0.8,0,,2,false
+sardinas-lata,Sardinas en lata,Canned sardines,almacen,g,{fish},{fish},208,25,0,11,0,,2,false
+choclo-lata,Choclo en lata,Canned corn,almacen,g,{},{},79,2.4,17,0.7,2,,1,false
+arvejas-lata,Arvejas en lata,Canned peas,almacen,g,{},{},69,4.4,11,0.4,4.1,,1,false
+palmitos,Palmitos,Hearts of palm,almacen,g,{},{},28,2.6,4.6,0.6,2.4,,3,false
+aceitunas,Aceitunas,Olives,almacen,g,{},{},115,0.8,6,11,3.2,,2,false
+pasta-de-mani,Pasta de maní,Peanut butter,almacen,g,{peanut},{},588,25,20,50,6,,2,false
+mermelada,Mermelada,Jam,almacen,g,{},{},250,0.4,62,0.1,1,,2,false
+miel,Miel,Honey,almacen,g,{},{honey},304,0.3,82,0,0.2,,2,false
+dulce-de-batata,Dulce de batata,Sweet potato paste,almacen,g,{},{},260,0.5,64,0.1,2,,1,false
+dulce-de-membrillo,Dulce de membrillo,Quince paste,almacen,g,{},{},240,0.3,60,0.1,1.9,,1,false
+galletitas-de-agua,Galletitas de agua,Water crackers,almacen,g,{gluten},{},420,10,70,10,2.5,,1,false
+galletitas-dulces,Galletitas dulces,Sweet biscuits,almacen,g,"{gluten,lactose,milk-protein,egg}",{dairy},480,6,68,20,1.8,,1,false
+tostadas,Tostadas,Toasts,almacen,g,{gluten},{},390,11,75,4,3.5,,1,false
+copos-de-maiz,Copos de maíz,Corn flakes,almacen,g,{},{},357,7.5,84,0.4,3,,2,false
+granola,Granola,Granola,almacen,g,"{gluten,nuts}",{},471,10,64,20,7,,3,false
+mani,Maní,Peanuts,almacen,g,{peanut},{},567,26,16,49,8.5,,1,false
+nuez,Nueces,Walnuts,almacen,g,{nuts},{},654,15,14,65,6.7,,3,false
+almendras,Almendras,Almonds,almacen,g,{nuts},{},579,21,22,50,12.5,,3,false
+mix-frutos-secos,Mix de frutos secos,Mixed nuts,almacen,g,"{nuts,peanut}",{},607,20,21,54,7,,3,false
+pasas-de-uva,Pasas de uva,Raisins,almacen,g,{},{},299,3.1,79,0.5,3.7,,2,false
+semillas-de-chia,Semillas de chía,Chia seeds,almacen,g,{},{},486,17,42,31,34.4,,2,false
+semillas-de-girasol,Semillas de girasol,Sunflower seeds,almacen,g,{},{},584,21,20,51,8.6,,1,false
+semillas-de-sesamo,Semillas de sésamo,Sesame seeds,almacen,g,{sesame},{},573,18,23,50,11.8,,2,false
+azucar,Azúcar,Sugar,almacen,g,{},{},387,0,100,0,0,,1,true
+edulcorante,Edulcorante,Sweetener,almacen,ml,{},{},0,0,0,0,0,,2,true
+cacao,Cacao en polvo,Cocoa powder,almacen,g,{},{},228,20,58,14,37,,2,false
+chocolate,Chocolate con leche,Milk chocolate,almacen,g,"{lactose,milk-protein,soy}",{dairy},535,7.7,59,30,3.4,,2,false
+chocolate-amargo,Chocolate amargo,Dark chocolate,almacen,g,"{soy,lactose,milk-protein}",{dairy},546,4.9,61,31,7,,3,false
+cafe,Café molido,Ground coffee,almacen,g,{},{},2,0.3,0,0,0,,2,false
+yerba-mate,Yerba mate,Yerba mate,almacen,g,{},{},5,0.5,0.7,0.1,1,,1,false
+te,Té,Tea,almacen,g,{},{},1,0,0.3,0,0,,1,false
+caldo-de-verdura,Caldo de verdura,Vegetable stock cubes,almacen,g,{},{},170,8,20,6,1,,1,true
+caldo-de-carne,Caldo de carne,Beef stock cubes,almacen,g,{},{meat},175,10,18,7,0.5,,1,true
+gelatina,Gelatina,Gelatin,almacen,g,{},{meat},355,84,0,0,0,,1,false
+tofu,Tofu,Tofu,almacen,g,{soy},{},76,8,1.9,4.8,0.3,,3,false
+seitan,Seitán,Seitan,almacen,g,{gluten},{},121,21,4,2,0.6,,3,false
+milanesa-de-soja,Milanesas de soja,Soy milanesas,almacen,g,"{soy,gluten}",{},220,12,24,8.5,4,,1,false
+leche-de-coco,Leche de coco,Coconut milk,almacen,ml,{},{},197,2,2.8,20,0,,3,false
+coco-rallado,Coco rallado,Shredded coconut,almacen,g,{},{},660,6.9,24,65,16.3,,2,false
+pure-instantaneo,Puré instantáneo,Instant mashed potatoes,almacen,g,"{lactose,milk-protein}",{dairy},360,8,78,1,6.5,,1,false
+papas-fritas-paquete,Papas fritas de paquete,Potato chips,almacen,g,{},{},536,7,53,34,4.4,,2,false
+maiz-pisingallo,Maíz pisingallo,Popcorn kernels,almacen,g,{},{},375,11,74,4.5,14.5,,1,false
+panko,Panko,Panko breadcrumbs,almacen,g,{gluten},{},370,12,72,2.5,4,,3,false
+alga-nori,Alga nori,Nori sheets,almacen,g,{},{},35,5.8,5.1,0.3,0.3,,3,false
+pan-frances,Pan francés,French bread,panaderia,g,{gluten},{},270,9,57,1,2.7,,1,false
+pan-integral,Pan integral,Whole-wheat bread,panaderia,g,{gluten},{},247,13,41,3.4,6,,1,false
+pan-lactal,Pan lactal,Sliced sandwich bread,panaderia,g,"{gluten,lactose,milk-protein,soy}",{dairy},265,8.5,49,4,2.4,,2,false
+pan-de-hamburguesa,Pan de hamburguesa,Burger buns,panaderia,unit,"{gluten,sesame}",{},272,9,50,4,1.8,70,2,false
+pan-de-pancho,Pan de pancho,Hot dog buns,panaderia,unit,{gluten},{},270,9,50,3.8,1.7,60,1,false
+facturas,Facturas,Pastries,panaderia,unit,"{gluten,lactose,milk-protein,egg}",{dairy},420,7,48,22,1.5,60,2,false
+medialunas,Medialunas,Croissants,panaderia,unit,"{gluten,lactose,milk-protein,egg}",{dairy},430,7.5,47,23,1.5,50,2,false
+bizcochos-de-grasa,Bizcochos de grasa,Lard biscuits,panaderia,g,{gluten},{meat},450,8,55,22,1.8,,1,false
+prepizza,Prepizza,Pizza base,panaderia,unit,{gluten},{},250,8,48,3,2,330,1,false
+tapas-de-empanada,Tapas de empanada,Empanada dough discs,panaderia,unit,{gluten},{},330,7,52,10,1.8,25,1,false
+tapas-de-tarta,Tapas de tarta,Pie crust discs,panaderia,unit,{gluten},{},330,7,50,11,1.7,120,1,false
+espinaca-congelada,Espinaca congelada,Frozen spinach,congelados,g,{},{},23,2.9,3.6,0.4,2.2,,1,false
+verduras-congeladas,Mix de verduras congeladas,Frozen mixed vegetables,congelados,g,{},{},65,2.8,13,0.4,4,,1,false
+papas-congeladas,Papas congeladas,Frozen fries,congelados,g,{},{},150,2.3,24,5,1.9,,2,false
+arvejas-congeladas,Arvejas congeladas,Frozen peas,congelados,g,{},{},77,5.2,13,0.4,4.5,,1,false
+frutos-rojos-congelados,Frutos rojos congelados,Frozen berries,congelados,g,{},{},45,0.9,10,0.4,3,,3,false
+milanesas-pollo-congeladas,Milanesas de pollo congeladas,Frozen chicken milanesas,congelados,g,"{gluten,egg,soy}",{meat},230,14,20,10,1.2,,2,false
+hamburguesas-congeladas,Hamburguesas congeladas,Frozen beef patties,congelados,unit,{soy},{meat},250,14,4,20,0.5,90,2,false
+filet-merluza-congelado,Filet de merluza congelado,Frozen hake fillets,congelados,g,{fish},{fish},82,17,0,1.3,0,,2,false
+helado,Helado,Ice cream,congelados,g,"{lactose,milk-protein}",{dairy},207,3.5,24,11,0.7,,2,false
+pizza-congelada,Pizza congelada,Frozen pizza,congelados,unit,"{gluten,lactose,milk-protein}",{dairy},250,10,32,9,2,400,2,false
+agua,Agua mineral,Mineral water,bebidas,ml,{},{},0,0,0,0,0,,1,false
+agua-con-gas,Agua con gas,Sparkling water,bebidas,ml,{},{},0,0,0,0,0,,1,false
+gaseosa,Gaseosa,Soda,bebidas,ml,{},{},42,0,10.6,0,0,,2,false
+jugo-de-naranja,Jugo de naranja,Orange juice,bebidas,ml,{},{},45,0.7,10,0.2,0.2,,2,false
+cerveza,Cerveza,Beer,bebidas,ml,{gluten},{},43,0.5,3.6,0,0,,2,false
+vino-tinto,Vino tinto,Red wine,bebidas,ml,{},{},85,0.1,2.6,0,0,,2,false
+vino-blanco,Vino blanco,White wine,bebidas,ml,{},{},82,0.1,2.6,0,0,,2,false
+fernet,Fernet,Fernet,bebidas,ml,{},{},185,0,15,0,0,,2,false
+bebida-de-almendras,Bebida de almendras,Almond drink,bebidas,ml,{nuts},{},24,0.5,3,1.1,0.4,,3,false
+bebida-de-soja,Bebida de soja,Soy drink,bebidas,ml,{soy},{},45,3.3,4,1.8,0.6,,2,false
+soda,Soda,Soda water,bebidas,ml,{},{},0,0,0,0,0,,1,false
+salsa-picante,Salsa picante,Hot sauce,otros,ml,{},{},15,0.9,2.9,0.4,0.5,,2,false
+wraps,Tortillas para wraps,Tortilla wraps,otros,unit,{gluten},{},310,8,52,7,3,60,2,false
+hummus,Hummus,Hummus,otros,g,{sesame},{},166,8,14,10,6,,3,false
+sopa-instantanea,Sopa instantánea,Instant soup,otros,g,"{gluten,lactose,milk-protein}",{dairy},350,8,60,8,3,,1,false
+barritas-de-cereal,Barritas de cereal,Cereal bars,otros,unit,"{gluten,nuts,peanut}",{},400,6,70,11,4,25,2,false

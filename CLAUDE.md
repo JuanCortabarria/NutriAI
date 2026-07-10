@@ -39,7 +39,7 @@ npx supabase db push # apply migrations
 ## Build phases (check off as completed)
 
 - [x] 1. Scaffold: Next+TS+Tailwind+shadcn+next-intl+Supabase auth _(local dev complete; add live keys to `.env.local` + deploy to Vercel to fully close)_
-- [ ] 2. Migrations + RLS + ingredient catalog seed (~300 AR items) + manual allergen review
+- [ ] 2. Migrations + RLS + ingredient catalog seed (~300 AR items) + manual allergen review _(migrations+RLS done; ~230-item seed authored — **manual allergen review still pending**, see `supabase/seed/README.md`)_
 - [ ] 3. Onboarding wizard → profile (incl. calorie target + clinical screen)
 - [x] 4. Generation pipeline (`lib/ai/*`) + validator fixture tests _(live LLM call pending a real `ANTHROPIC_API_KEY` in `.env.local`)_
 - [ ] 5. Plan + Recipe screens
