@@ -24,6 +24,7 @@ function makeCtx(over: Partial<ValidationContext> = {}): ValidationContext {
     forbiddenSlugs: new Set(["leche"]), // user is lactose-allergic
     offeredBankIds: new Set([BANK_ID]),
     bankKcal: new Map([[BANK_ID, 500]]),
+    bankPrep: new Map([[BANK_ID, 30]]),
     timeCapMinutes: 40,
     mealsEnabled: ["lunch", "dinner"],
     calorieTarget: null,
@@ -114,6 +115,27 @@ describe("validateGeneratedWeek", () => {
       w.days[5].meals[1] = newMeal("dinner", ["arroz", "lenteja"], 48);
     });
     expect(validateGeneratedWeek(weekend, makeCtx()).ok).toBe(true);
+  });
+
+  it("enforces the time cap on BANK meals too (weekday vs weekend dinner)", () => {
+    // A 48' bank recipe was legitimately offered (≤ cap+10) but may only be
+    // used as a weekend dinner.
+    const ctx = makeCtx({ bankPrep: new Map([[BANK_ID, 48]]) });
+    const weekdayLunch = makeWeek(); // bank lunch every day, incl. weekdays
+    const res = validateGeneratedWeek(weekdayLunch, ctx);
+    expect(res.ok).toBe(false);
+    if (!res.ok) expect(res.errors.join()).toContain("bank recipe prep 48'");
+
+    // Same recipe as Saturday dinner only → allowed.
+    const weekendDinner = makeWeek((w) => {
+      for (const d of w.days) {
+        d.meals = [
+          newMeal("lunch", ["arroz", "lenteja"]),
+          d.day === 5 ? bankMeal("dinner") : newMeal("dinner", ["arroz", "lenteja"]),
+        ];
+      }
+    });
+    expect(validateGeneratedWeek(weekendDinner, ctx).ok).toBe(true);
   });
 
   it("rejects duplicate and missing enabled slots", () => {

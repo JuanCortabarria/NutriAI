@@ -37,24 +37,19 @@ export async function rateMeal(
     return;
   }
 
-  // Counter deltas (service role — recipes are client read-only, rule #4).
-  const admin = createAdminClient();
-  const { data: recipe } = await admin
-    .from("recipes")
-    .select("thumbs_up, thumbs_down")
-    .eq("id", meal.recipe_id)
-    .single();
-  if (recipe) {
-    let up = recipe.thumbs_up as number;
-    let down = recipe.thumbs_down as number;
-    if (previous === 1) up = Math.max(0, up - 1);
-    if (previous === -1) down = Math.max(0, down - 1);
-    if (next === 1) up += 1;
-    if (next === -1) down += 1;
-    await admin
-      .from("recipes")
-      .update({ thumbs_up: up, thumbs_down: down })
-      .eq("id", meal.recipe_id);
+  // Counter deltas — atomic RPC via service role (recipes are client
+  // read-only, rule #4; the RPC is revoked from authenticated so clients
+  // can't inflate votes and game the promotion job).
+  const upDelta = (next === 1 ? 1 : 0) - (previous === 1 ? 1 : 0);
+  const downDelta = (next === -1 ? 1 : 0) - (previous === -1 ? 1 : 0);
+  if (upDelta !== 0 || downDelta !== 0) {
+    const admin = createAdminClient();
+    const { error: rpcError } = await admin.rpc("adjust_recipe_thumbs", {
+      p_recipe_id: meal.recipe_id,
+      p_up_delta: upDelta,
+      p_down_delta: downDelta,
+    });
+    if (rpcError) console.error("[rate] thumbs rpc failed:", rpcError.message);
   }
 
   revalidatePath(`/${locale}/recipe/${meal.recipe_id}`);

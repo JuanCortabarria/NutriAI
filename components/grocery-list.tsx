@@ -19,13 +19,15 @@ const AISLE_EMOJI: Record<string, string> = {
   otros: "🧺",
 };
 
-const STORAGE_KEY = "nutriai:groceries:v1";
+const STORAGE_PREFIX = "nutriai:groceries:v2:";
 const unitLabel = (unit: string) => (unit === "unit" ? "u" : unit);
 
 export function GroceryList({
+  planId,
   sections,
   staples,
 }: {
+  planId: string;
   sections: GrocerySection[];
   staples: GroceryItem[];
 }) {
@@ -34,14 +36,26 @@ export function GroceryList({
   const [checked, setChecked] = useState<Set<number>>(new Set());
   const [pantryOpen, setPantryOpen] = useState(false);
 
+  // Checks are scoped per plan: a new week (or another account on this
+  // browser) starts clean instead of inheriting someone else's ticks.
+  const storageKey = STORAGE_PREFIX + planId;
+
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setChecked(new Set<number>(JSON.parse(raw)));
+      const raw = localStorage.getItem(storageKey);
+      setChecked(raw ? new Set<number>(JSON.parse(raw)) : new Set());
+      // Prune entries from other (older) plans + the old global v1 key.
+      localStorage.removeItem("nutriai:groceries:v1");
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const key = localStorage.key(i);
+        if (key?.startsWith(STORAGE_PREFIX) && key !== storageKey) {
+          localStorage.removeItem(key);
+        }
+      }
     } catch {
       /* ignore corrupt storage */
     }
-  }, []);
+  }, [storageKey]);
 
   function toggle(id: number) {
     setChecked((prev) => {
@@ -49,7 +63,7 @@ export function GroceryList({
       if (next.has(id)) next.delete(id);
       else next.add(id);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]));
+        localStorage.setItem(storageKey, JSON.stringify([...next]));
       } catch {
         /* ignore */
       }

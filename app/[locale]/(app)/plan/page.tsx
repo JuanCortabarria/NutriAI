@@ -47,14 +47,14 @@ export default async function PlanPage({
 
   const user = await requireUser(locale);
   const profile = await getProfile();
-  const t0 = await getTranslations();
+  const t = await getTranslations();
 
   // Clinical gate (rule #6): users flagged in the health interview never get
   // a generated plan — they get professional guidance instead.
   if (profile?.clinical_flag) {
     return (
       <Screen>
-        <PageHeader title={t0("plan.title")} />
+        <PageHeader title={t("plan.title")} />
         <ClinicalReferral />
       </Screen>
     );
@@ -99,7 +99,6 @@ export default async function PlanPage({
     alternativesBySlot.set(r.slot, list);
   }
 
-  const t = t0;
   const loadSample = createDemoPlan.bind(null, locale);
   const generateAi = generateAiWeek.bind(null, locale);
   const aiEnabled = Boolean(process.env.ANTHROPIC_API_KEY);

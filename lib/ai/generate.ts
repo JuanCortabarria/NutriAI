@@ -170,7 +170,7 @@ export async function generateWeek(
       timeCapMinutes: timeCap,
       tierRule: saveMoney ? "1–2" : "1–3",
       goalRules,
-      profileBlock: buildProfileBlock(profile, locale, mealsEnabled),
+      profileBlock: buildProfileBlock(profile, mealsEnabled),
       preferenceSummary: profile.preference_summary ?? "",
       weeklyFeedback: "",
     },
@@ -183,6 +183,7 @@ export async function generateWeek(
     forbiddenSlugs,
     offeredBankIds: new Set(bank.map((r) => r.id)),
     bankKcal: new Map(bank.map((r) => [r.id, r.kcal_per_serving])),
+    bankPrep: new Map(bank.map((r) => [r.id, r.prep_minutes])),
     timeCapMinutes: timeCap,
     mealsEnabled,
     calorieTarget: profile.calorie_target,
@@ -278,7 +279,6 @@ function buildGoalRules(profile: Profile, locale: "es" | "en"): string {
 
 function buildProfileBlock(
   profile: Profile,
-  locale: "es" | "en",
   mealsEnabled: readonly string[],
 ): string {
   const parts = [
@@ -290,7 +290,7 @@ function buildProfileBlock(
     `goals=${(profile.goals ?? []).join(",")}`,
   ];
   if (profile.budget_weekly) parts.push(`budget_ars_week=${profile.budget_weekly}`);
-  return parts.join(" · ") + (locale === "es" ? "" : "");
+  return parts.join(" · ");
 }
 
 /** Diet tags derived from ingredient diet_flags (vegan ⊂ vegetarian …). */

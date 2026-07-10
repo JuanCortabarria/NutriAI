@@ -41,12 +41,12 @@ export default async function GroceriesPage({ params }: LocaleParams) {
   const { data } = await supabase
     .from("plans")
     .select(
-      "plan_meals(servings, is_leftover, recipes(servings_base, recipe_ingredients(qty, unit, ingredient_catalog(id, name_es, name_en, aisle, is_pantry_staple))))",
+      "id, plan_meals(servings, is_leftover, recipes(servings_base, recipe_ingredients(qty, unit, ingredient_catalog(id, name_es, name_en, aisle, is_pantry_staple))))",
     )
     .eq("user_id", user.id)
     .eq("week_start", toDateString(mondayOf()))
     .maybeSingle();
-  const plan = data as { plan_meals: MealRow[] } | null;
+  const plan = data as { id: string; plan_meals: MealRow[] } | null;
 
   const t = await getTranslations();
 
@@ -71,7 +71,7 @@ export default async function GroceriesPage({ params }: LocaleParams) {
 
   const { sections, staples } = buildGroceryList(inputs);
 
-  if (sections.length === 0 && staples.length === 0) {
+  if (!plan || (sections.length === 0 && staples.length === 0)) {
     return (
       <Screen>
         <PageHeader title={t("groceries.title")} />
@@ -98,7 +98,7 @@ export default async function GroceriesPage({ params }: LocaleParams) {
         title={t("groceries.title")}
         description={t("groceries.subtitle")}
       />
-      <GroceryList sections={sections} staples={staples} />
+      <GroceryList planId={plan.id} sections={sections} staples={staples} />
     </Screen>
   );
 }

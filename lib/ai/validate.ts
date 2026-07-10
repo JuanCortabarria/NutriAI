@@ -23,6 +23,8 @@ export type ValidationContext = {
   offeredBankIds: ReadonlySet<string>;
   /** kcal_per_serving for offered bank recipes (for the daily-kcal check). */
   bankKcal: ReadonlyMap<string, number | null>;
+  /** prep_minutes for offered bank recipes (rule (d) applies to them too). */
+  bankPrep: ReadonlyMap<string, number>;
   /** Minutes cap from profile.cooking_time (≤20 / ≤40 / 60+). */
   timeCapMinutes: number;
   /** Slots the user enabled (breakfast/lunch/dinner/snack). */
@@ -82,6 +84,17 @@ export function validateGeneratedWeek(
         // (c) bank ids must come from the offered candidates.
         if (!ctx.offeredBankIds.has(meal.bank_recipe_id)) {
           errors.push(`${where}: bank_recipe_id ${meal.bank_recipe_id} was not offered`);
+        } else {
+          // (d) applies to bank meals too: candidates are pre-filtered to
+          // ≤ cap+10, but the +10 allowance is only valid for weekend dinners.
+          const prep = ctx.bankPrep.get(meal.bank_recipe_id);
+          const bonus =
+            meal.slot === "dinner" && WEEKEND_DAYS.has(day.day) ? 10 : 0;
+          if (prep != null && prep > ctx.timeCapMinutes + bonus) {
+            errors.push(
+              `${where}: bank recipe prep ${prep}' exceeds cap ${ctx.timeCapMinutes + bonus}'`,
+            );
+          }
         }
       }
 
@@ -155,10 +168,7 @@ function mealKcal(
 ): number | null {
   if (meal.kind === "bank") return ctx.bankKcal.get(meal.bank_recipe_id) ?? null;
   if (meal.kind === "new") {
-    const macros = computeRecipeMacros(
-      meal.recipe.ingredients,
-      ctx.catalogNutrition as Map<string, CatalogNutrition>,
-    );
+    const macros = computeRecipeMacros(meal.recipe.ingredients, ctx.catalogNutrition);
     return macros?.kcal_per_serving ?? null;
   }
   // leftover → kcal of the referenced cooked meal

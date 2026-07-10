@@ -110,7 +110,7 @@ export function ingredientGrams(
  */
 export function computeRecipeMacros(
   ingredients: RecipeIngredientInput[],
-  catalog: Map<string, CatalogNutrition>,
+  catalog: ReadonlyMap<string, CatalogNutrition>,
   servingsBase = 2,
 ): RecipeMacros | null {
   let kcal = 0;

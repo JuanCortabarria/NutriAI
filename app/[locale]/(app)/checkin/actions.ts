@@ -19,7 +19,9 @@ const CheckinSchema = z.object({
  */
 export async function submitCheckin(locale: string, raw: unknown) {
   const user = await requireUser(locale);
-  const data = CheckinSchema.parse(raw);
+  const parsed = CheckinSchema.safeParse(raw);
+  if (!parsed.success) return { ok: false as const };
+  const data = parsed.data;
 
   const supabase = await createClient();
   const { data: plan } = await supabase
