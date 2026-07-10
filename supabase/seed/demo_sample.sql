@@ -152,3 +152,118 @@ from (values
 join recipes r on r.id = x.recipe_id::uuid
 join ingredient_catalog c on c.slug = x.slug
 on conflict (recipe_id, ingredient_id) do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Bank expansion (swap flow needs ≥3 alternatives per slot). Same rules:
+-- demo-only, source='ai', status='candidate', macros approximate.
+-- ---------------------------------------------------------------------------
+insert into recipes
+  (id, language, title, slot, steps, prep_minutes, servings_base,
+   kcal_per_serving, protein_g, carbs_g, fat_g, allergens, diet_tags, price_tier, source, status)
+values
+  -- Breakfasts
+  ('a0000000-0000-4000-8000-000000000007','es','Yogur con granola y banana','breakfast',
+   '["Servi el yogur en un bol.","Suma la granola.","Corona con banana en rodajas."]',
+   8,2,385,11,60,13,'{lactose,milk-protein,gluten,nuts}','{vegetarian}',2,'ai','candidate'),
+  ('b0000000-0000-4000-8000-000000000007','en','Yogurt with granola and banana','breakfast',
+   '["Spoon the yogurt into a bowl.","Add the granola.","Top with sliced banana."]',
+   8,2,385,11,60,13,'{lactose,milk-protein,gluten,nuts}','{vegetarian}',2,'ai','candidate'),
+  ('a0000000-0000-4000-8000-000000000008','es','Panqueques de avena y banana','breakfast',
+   '["Pisa la banana y mezclala con el huevo y la avena.","Calenta una sarten con un poco de aceite.","Coci los panqueques 2 minutos por lado."]',
+   15,2,460,18,67,15,'{gluten,egg}','{vegetarian}',1,'ai','candidate'),
+  ('b0000000-0000-4000-8000-000000000008','en','Oat and banana pancakes','breakfast',
+   '["Mash the banana and mix with the egg and oats.","Heat a pan with a little oil.","Cook the pancakes 2 minutes per side."]',
+   15,2,460,18,67,15,'{gluten,egg}','{vegetarian}',1,'ai','candidate'),
+  -- Lunches
+  ('a0000000-0000-4000-8000-000000000009','es','Ensalada de garbanzos y atún','lunch',
+   '["Escurri los garbanzos y el atun.","Corta el tomate y la cebolla morada.","Mezcla todo y condimenta con aceite de oliva."]',
+   15,2,475,37,50,15,'{fish}','{pescatarian}',2,'ai','candidate'),
+  ('b0000000-0000-4000-8000-000000000009','en','Chickpea and tuna salad','lunch',
+   '["Drain the chickpeas and tuna.","Chop the tomato and red onion.","Toss everything and dress with olive oil."]',
+   15,2,475,37,50,15,'{fish}','{pescatarian}',2,'ai','candidate'),
+  ('a0000000-0000-4000-8000-000000000010','es','Tarta de espinaca','lunch',
+   '["Rehoga la cebolla y la espinaca.","Mezcla con el huevo y el queso.","Volca sobre la tapa de tarta.","Hornea 30 minutos a 180°C."]',
+   40,2,490,25,39,25,'{gluten,egg,lactose,milk-protein}','{vegetarian}',2,'ai','candidate'),
+  ('b0000000-0000-4000-8000-000000000010','en','Spinach tart','lunch',
+   '["Saute the onion and spinach.","Mix with the egg and cheese.","Pour over the pie crust.","Bake 30 minutes at 180°C."]',
+   40,2,490,25,39,25,'{gluten,egg,lactose,milk-protein}','{vegetarian}',2,'ai','candidate'),
+  -- Dinners
+  ('a0000000-0000-4000-8000-000000000011','es','Salteado de pollo y verduras','dinner',
+   '["Hervi el arroz.","Salta el pollo en cubos hasta dorar.","Suma morron, cebolla y zanahoria.","Termina con salsa de soja y servi con el arroz."]',
+   30,2,475,50,34,13,'{soy,gluten}','{}',2,'ai','candidate'),
+  ('b0000000-0000-4000-8000-000000000011','en','Chicken and vegetable stir-fry','dinner',
+   '["Boil the rice.","Sear the cubed chicken until golden.","Add bell pepper, onion and carrot.","Finish with soy sauce and serve with the rice."]',
+   30,2,475,50,34,13,'{soy,gluten}','{}',2,'ai','candidate'),
+  ('a0000000-0000-4000-8000-000000000012','es','Tortilla de papas','dinner',
+   '["Corta las papas finas y frilas hasta tiernizar.","Bati los huevos y mezcla con papa y cebolla.","Coci la tortilla de ambos lados."]',
+   35,2,540,19,57,26,'{egg}','{vegetarian}',1,'ai','candidate'),
+  ('b0000000-0000-4000-8000-000000000012','en','Potato omelette','dinner',
+   '["Slice the potatoes thin and fry until tender.","Beat the eggs and mix with potato and onion.","Cook the omelette on both sides."]',
+   35,2,540,19,57,26,'{egg}','{vegetarian}',1,'ai','candidate')
+on conflict (id) do nothing;
+
+insert into recipe_ingredients (recipe_id, ingredient_id, qty, unit)
+select r.id, c.id, x.qty, c.default_unit
+from (values
+  ('a0000000-0000-4000-8000-000000000007','yogur-natural',300),
+  ('a0000000-0000-4000-8000-000000000007','granola',80),
+  ('a0000000-0000-4000-8000-000000000007','banana',2),
+  ('b0000000-0000-4000-8000-000000000007','yogur-natural',300),
+  ('b0000000-0000-4000-8000-000000000007','granola',80),
+  ('b0000000-0000-4000-8000-000000000007','banana',2),
+  ('a0000000-0000-4000-8000-000000000008','avena',120),
+  ('a0000000-0000-4000-8000-000000000008','huevo',2),
+  ('a0000000-0000-4000-8000-000000000008','banana',2),
+  ('a0000000-0000-4000-8000-000000000008','aceite',10),
+  ('b0000000-0000-4000-8000-000000000008','avena',120),
+  ('b0000000-0000-4000-8000-000000000008','huevo',2),
+  ('b0000000-0000-4000-8000-000000000008','banana',2),
+  ('b0000000-0000-4000-8000-000000000008','aceite',10),
+  ('a0000000-0000-4000-8000-000000000009','garbanzo',300),
+  ('a0000000-0000-4000-8000-000000000009','atun-lata',170),
+  ('a0000000-0000-4000-8000-000000000009','tomate',2),
+  ('a0000000-0000-4000-8000-000000000009','cebolla-morada',1),
+  ('a0000000-0000-4000-8000-000000000009','aceite-oliva',20),
+  ('b0000000-0000-4000-8000-000000000009','garbanzo',300),
+  ('b0000000-0000-4000-8000-000000000009','atun-lata',170),
+  ('b0000000-0000-4000-8000-000000000009','tomate',2),
+  ('b0000000-0000-4000-8000-000000000009','cebolla-morada',1),
+  ('b0000000-0000-4000-8000-000000000009','aceite-oliva',20),
+  ('a0000000-0000-4000-8000-000000000010','tapas-de-tarta',1),
+  ('a0000000-0000-4000-8000-000000000010','espinaca',400),
+  ('a0000000-0000-4000-8000-000000000010','huevo',2),
+  ('a0000000-0000-4000-8000-000000000010','queso-cremoso',100),
+  ('a0000000-0000-4000-8000-000000000010','cebolla',1),
+  ('b0000000-0000-4000-8000-000000000010','tapas-de-tarta',1),
+  ('b0000000-0000-4000-8000-000000000010','espinaca',400),
+  ('b0000000-0000-4000-8000-000000000010','huevo',2),
+  ('b0000000-0000-4000-8000-000000000010','queso-cremoso',100),
+  ('b0000000-0000-4000-8000-000000000010','cebolla',1),
+  ('a0000000-0000-4000-8000-000000000011','pechuga-pollo',300),
+  ('a0000000-0000-4000-8000-000000000011','arroz',150),
+  ('a0000000-0000-4000-8000-000000000011','morron-rojo',1),
+  ('a0000000-0000-4000-8000-000000000011','cebolla',1),
+  ('a0000000-0000-4000-8000-000000000011','zanahoria',1),
+  ('a0000000-0000-4000-8000-000000000011','salsa-de-soja',30),
+  ('a0000000-0000-4000-8000-000000000011','aceite',15),
+  ('b0000000-0000-4000-8000-000000000011','pechuga-pollo',300),
+  ('b0000000-0000-4000-8000-000000000011','arroz',150),
+  ('b0000000-0000-4000-8000-000000000011','morron-rojo',1),
+  ('b0000000-0000-4000-8000-000000000011','cebolla',1),
+  ('b0000000-0000-4000-8000-000000000011','zanahoria',1),
+  ('b0000000-0000-4000-8000-000000000011','salsa-de-soja',30),
+  ('b0000000-0000-4000-8000-000000000011','aceite',15),
+  ('a0000000-0000-4000-8000-000000000012','papa',4),
+  ('a0000000-0000-4000-8000-000000000012','huevo',4),
+  ('a0000000-0000-4000-8000-000000000012','cebolla',1),
+  ('a0000000-0000-4000-8000-000000000012','aceite',30),
+  ('a0000000-0000-4000-8000-000000000012','sal',3),
+  ('b0000000-0000-4000-8000-000000000012','papa',4),
+  ('b0000000-0000-4000-8000-000000000012','huevo',4),
+  ('b0000000-0000-4000-8000-000000000012','cebolla',1),
+  ('b0000000-0000-4000-8000-000000000012','aceite',30),
+  ('b0000000-0000-4000-8000-000000000012','sal',3)
+) as x(recipe_id, slug, qty)
+join recipes r on r.id = x.recipe_id::uuid
+join ingredient_catalog c on c.slug = x.slug
+on conflict (recipe_id, ingredient_id) do nothing;
