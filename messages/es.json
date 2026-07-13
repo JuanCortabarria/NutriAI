@@ -240,6 +240,13 @@
     "progress": "{checked} de {total}",
     "allDone": "¡Compra completa! 🎉",
     "pantryTitle": "¿Ya lo tenés?",
+    "share": "Compartir lista",
+    "copied": "Lista copiada — pegala donde quieras 📋",
+    "shareError": "No pudimos compartir la lista.",
+    "manualTitle": "Agregados por vos",
+    "addPlaceholder": "Agregar producto…",
+    "addButton": "Agregar",
+    "removeItem": "Quitar {name} de la lista",
     "emptyTitle": "Todavía no hay lista",
     "emptyDescription": "Generá tu plan de la semana y armamos la lista de compras automáticamente.",
     "goToPlan": "Ir a mi plan"

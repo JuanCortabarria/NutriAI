@@ -240,6 +240,13 @@
     "progress": "{checked} of {total}",
     "allDone": "All done! 🎉",
     "pantryTitle": "Already have it?",
+    "share": "Share list",
+    "copied": "List copied — paste it anywhere 📋",
+    "shareError": "We couldn't share the list.",
+    "manualTitle": "Added by you",
+    "addPlaceholder": "Add a product…",
+    "addButton": "Add",
+    "removeItem": "Remove {name} from the list",
     "emptyTitle": "No list yet",
     "emptyDescription": "Create your weekly plan and we'll build the grocery list automatically.",
     "goToPlan": "Go to my plan"
