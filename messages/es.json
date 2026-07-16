@@ -121,10 +121,13 @@
   "onboarding": {
     "title": "Configuremos tu perfil",
     "subtitle": "Una entrevista corta, como con un nutricionista. Tus respuestas personalizan todo.",
+    "editTitle": "Actualizá tu perfil",
+    "editSubtitle": "Tus respuestas ya están cargadas — cambiá lo que quieras. Aplica desde tu próximo plan.",
     "stepOf": "Paso {current} de {total}",
     "back": "Atrás",
     "next": "Siguiente",
     "finish": "Crear mi perfil",
+    "saveChanges": "Guardar cambios",
     "saveError": "No pudimos guardar tu perfil. Probá de nuevo.",
     "s1Title": "¿Quién sos?",
     "forMe": "Para mí (adulto)",
@@ -300,7 +303,7 @@
     "checkinLabel": "Balance semanal",
     "checkinDone": "Hecho ✔",
     "checkinPending": "Completar",
-    "editHint": "La edición de tu perfil llega pronto ✏️"
+    "editButton": "Editar perfil"
   },
   "legal": {
     "title": "Términos y privacidad"

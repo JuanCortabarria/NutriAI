@@ -12,14 +12,19 @@ import type { LocaleParams } from "@/i18n/types";
 // Depends on per-request auth cookies.
 export const dynamic = "force-dynamic";
 
-export default async function OnboardingPage({ params }: LocaleParams) {
+export default async function OnboardingPage({
+  params,
+  searchParams,
+}: LocaleParams & { searchParams: Promise<{ edit?: string }> }) {
   const { locale } = await params;
+  const { edit } = await searchParams;
   setRequestLocale(locale);
 
   await requireUser(locale);
-  // Already onboarded → straight to the app.
   const profile = await getProfile();
-  if (profile) {
+  const editing = Boolean(edit && profile);
+  // Already onboarded → straight to the app (unless explicitly editing).
+  if (profile && !editing) {
     redirect({ href: "/plan", locale });
   }
 
@@ -44,11 +49,18 @@ export default async function OnboardingPage({ params }: LocaleParams) {
       </header>
       <div>
         <h1 className="font-serif text-2xl font-semibold tracking-tight">
-          {t("title")}
+          {editing ? t("editTitle") : t("title")}
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">{t("subtitle")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {editing ? t("editSubtitle") : t("subtitle")}
+        </p>
       </div>
-      <OnboardingWizard locale={locale} catalog={catalog} />
+      <OnboardingWizard
+        locale={locale}
+        catalog={catalog}
+        initial={editing ? profile : null}
+        editing={editing}
+      />
     </main>
   );
 }

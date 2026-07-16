@@ -121,10 +121,13 @@
   "onboarding": {
     "title": "Let's set up your profile",
     "subtitle": "A short interview, like with a nutritionist. Your answers personalize everything.",
+    "editTitle": "Update your profile",
+    "editSubtitle": "Your answers are pre-filled — change anything you like. Applies from your next plan.",
     "stepOf": "Step {current} of {total}",
     "back": "Back",
     "next": "Next",
     "finish": "Create my profile",
+    "saveChanges": "Save changes",
     "saveError": "We couldn't save your profile. Please try again.",
     "s1Title": "Who are you?",
     "forMe": "For me (adult)",
@@ -300,7 +303,7 @@
     "checkinLabel": "Weekly check-in",
     "checkinDone": "Done ✔",
     "checkinPending": "Complete it",
-    "editHint": "Profile editing is coming soon ✏️"
+    "editButton": "Edit profile"
   },
   "legal": {
     "title": "Terms & privacy"

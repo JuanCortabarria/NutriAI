@@ -68,7 +68,11 @@ export type OnboardingPayload = z.infer<typeof OnboardingSchema>;
  * - any diagnosed condition → clinical_flag = true (blocks generation, rule #6)
  * - calorie_target computed here (Mifflin-St Jeor, floor 1400) — never client-trusted
  */
-export async function completeOnboarding(locale: string, raw: unknown) {
+export async function completeOnboarding(
+  locale: string,
+  raw: unknown,
+  editing = false,
+) {
   const user = await requireUser(locale);
   const data = OnboardingSchema.parse(raw);
 
@@ -127,5 +131,5 @@ export async function completeOnboarding(locale: string, raw: unknown) {
     throw new Error("profile_save_failed");
   }
 
-  redirect({ href: "/plan", locale });
+  redirect({ href: editing ? "/profile" : "/plan", locale });
 }

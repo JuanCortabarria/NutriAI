@@ -235,9 +235,12 @@ export default async function ProfilePage({ params }: LocaleParams) {
             </div>
           ))}
         </div>
-        <p className="px-1 text-xs text-muted-foreground">
-          {t("profile.editHint")}
-        </p>
+        <Link
+          href={{ pathname: "/onboarding", query: { edit: "1" } }}
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary"
+        >
+          ✏️ {t("profile.editButton")}
+        </Link>
       </section>
 
       {/* Preferences */}

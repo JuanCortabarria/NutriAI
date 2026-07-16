@@ -16,6 +16,7 @@ import {
   type Sex,
 } from "@/lib/nutrition";
 import { ALLERGEN_KEYS } from "@/lib/safety";
+import type { Profile } from "@/lib/supabase/server";
 import { completeOnboarding } from "@/app/[locale]/onboarding/actions";
 
 const TOTAL_STEPS = 8;
@@ -106,9 +107,14 @@ function normalize(s: string): string {
 export function OnboardingWizard({
   locale,
   catalog,
+  initial,
+  editing = false,
 }: {
   locale: string;
   catalog: CatalogItem[];
+  /** Existing profile to prefill when editing (spec §7.8). */
+  initial?: Profile | null;
+  editing?: boolean;
 }) {
   const t = useTranslations("onboarding");
   const tGoals = useTranslations("goals");
@@ -117,35 +123,67 @@ export function OnboardingWizard({
   const tSlots = useTranslations("slots");
   const [pending, startTransition] = useTransition();
 
+  const habits = (initial?.habits ?? {}) as Record<string, unknown>;
+
   const [step, setStep] = useState(0);
   const [profileType, setProfileType] = useState<"adult" | "child">("adult");
-  const [firstName, setFirstName] = useState("");
-  const [age, setAge] = useState("");
-  const [sex, setSex] = useState<Sex | null>(null);
-  const [goals, setGoals] = useState<string[]>([]);
-  const [conditions, setConditions] = useState<string[]>([]);
-  const [allergens, setAllergens] = useState<string[]>([]);
-  const [dietType, setDietType] = useState("omnivore");
-  const [dislikes, setDislikes] = useState<string[]>([]);
+  const [firstName, setFirstName] = useState(initial?.first_name ?? "");
+  const [age, setAge] = useState(
+    initial?.birth_year
+      ? String(new Date().getFullYear() - initial.birth_year)
+      : "",
+  );
+  const [sex, setSex] = useState<Sex | null>((initial?.sex as Sex) ?? null);
+  const [goals, setGoals] = useState<string[]>(initial?.goals ?? []);
+  const [conditions, setConditions] = useState<string[]>(
+    initial?.conditions ?? [],
+  );
+  const [allergens, setAllergens] = useState<string[]>(initial?.allergens ?? []);
+  const [dietType, setDietType] = useState(initial?.diet_type ?? "omnivore");
+  const [dislikes, setDislikes] = useState<string[]>(initial?.dislikes ?? []);
   const [dislikeQuery, setDislikeQuery] = useState("");
-  const [cookingTime, setCookingTime] = useState("medium");
-  const [householdSize, setHouseholdSize] = useState(2);
-  const [budget, setBudget] = useState("");
-  const [mealsEnabled, setMealsEnabled] = useState<string[]>([
-    "breakfast",
-    "lunch",
-    "dinner",
-  ]);
-  const [skillLevel, setSkillLevel] = useState("intermediate");
-  const [mealPrep, setMealPrep] = useState(false);
-  const [lunchboxNeeded, setLunchboxNeeded] = useState(false);
-  const [activityLevel, setActivityLevel] = useState<ActivityLevel>("moderate");
-  const [habitBreakfast, setHabitBreakfast] = useState(true);
-  const [habitWater, setHabitWater] = useState("ok");
-  const [habitSugary, setHabitSugary] = useState("sometimes");
-  const [habitEatOut, setHabitEatOut] = useState("weekly");
-  const [weight, setWeight] = useState("");
-  const [height, setHeight] = useState("");
+  const [cookingTime, setCookingTime] = useState(
+    initial?.cooking_time ?? "medium",
+  );
+  const [householdSize, setHouseholdSize] = useState(
+    initial?.household_size ?? 2,
+  );
+  const [budget, setBudget] = useState(
+    initial?.budget_weekly ? String(initial.budget_weekly) : "",
+  );
+  const [mealsEnabled, setMealsEnabled] = useState<string[]>(
+    initial?.meals_enabled?.length
+      ? initial.meals_enabled
+      : ["breakfast", "lunch", "dinner"],
+  );
+  const [skillLevel, setSkillLevel] = useState(
+    initial?.skill_level ?? "intermediate",
+  );
+  const [mealPrep, setMealPrep] = useState(initial?.meal_prep ?? false);
+  const [lunchboxNeeded, setLunchboxNeeded] = useState(
+    initial?.lunchbox_needed ?? false,
+  );
+  const [activityLevel, setActivityLevel] = useState<ActivityLevel>(
+    (initial?.activity_level as ActivityLevel) ?? "moderate",
+  );
+  const [habitBreakfast, setHabitBreakfast] = useState(
+    typeof habits.breakfast === "boolean" ? habits.breakfast : true,
+  );
+  const [habitWater, setHabitWater] = useState(
+    typeof habits.water === "string" ? habits.water : "ok",
+  );
+  const [habitSugary, setHabitSugary] = useState(
+    typeof habits.sugary === "string" ? habits.sugary : "sometimes",
+  );
+  const [habitEatOut, setHabitEatOut] = useState(
+    typeof habits.eat_out === "string" ? habits.eat_out : "weekly",
+  );
+  const [weight, setWeight] = useState(
+    initial?.weight_kg ? String(initial.weight_kg) : "",
+  );
+  const [height, setHeight] = useState(
+    initial?.height_cm ? String(initial.height_cm) : "",
+  );
 
   const ageNum = Number(age);
   const needsBody = goals.includes("weight_loss") || goals.includes("muscle_gain");
@@ -198,7 +236,7 @@ export function OnboardingWizard({
           },
           weightKg: needsBody ? weightNum : null,
           heightCm: needsBody ? heightNum : null,
-        });
+        }, editing);
       } catch (err) {
         // The server action ends in redirect(), which throws NEXT_REDIRECT —
         // that's successful navigation, not an error.
@@ -702,7 +740,7 @@ export function OnboardingWizard({
             disabled={!stepValid || pending}
           >
             {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-            {t("finish")}
+            {t(editing ? "saveChanges" : "finish")}
           </Button>
         )}
       </div>
