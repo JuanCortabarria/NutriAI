@@ -292,6 +292,14 @@
     "householdValue": "{count} personas",
     "mealsPlanned": "comidas planificadas",
     "calorieTarget": "meta kcal/día",
+    "cookedOfMeals": "{cooked} de {total} cocinadas",
+    "cookedDays": "Días con comidas cocinadas",
+    "totalsSection": "Tu progreso",
+    "totalWeeks": "Semanas planificadas",
+    "totalCooked": "Comidas cocinadas en total",
+    "checkinLabel": "Balance semanal",
+    "checkinDone": "Hecho ✔",
+    "checkinPending": "Completar",
     "editHint": "La edición de tu perfil llega pronto ✏️"
   },
   "legal": {

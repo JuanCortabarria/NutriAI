@@ -292,6 +292,14 @@
     "householdValue": "{count} people",
     "mealsPlanned": "meals planned",
     "calorieTarget": "kcal/day target",
+    "cookedOfMeals": "{cooked} of {total} cooked",
+    "cookedDays": "Days with cooked meals",
+    "totalsSection": "Your progress",
+    "totalWeeks": "Weeks planned",
+    "totalCooked": "Meals cooked overall",
+    "checkinLabel": "Weekly check-in",
+    "checkinDone": "Done ✔",
+    "checkinPending": "Complete it",
     "editHint": "Profile editing is coming soon ✏️"
   },
   "legal": {

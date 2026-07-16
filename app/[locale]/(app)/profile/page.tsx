@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { LanguageToggle } from "@/components/auth/language-toggle";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Screen } from "@/components/layout/screen";
@@ -15,17 +16,42 @@ export default async function ProfilePage({ params }: LocaleParams) {
   const profile = await getProfile();
   const supabase = await createClient();
 
+  // This week: meals with cooked/rating per day, + check-in presence.
   const { data: planData } = await supabase
     .from("plans")
-    .select("plan_meals(count)")
+    .select("plan_meals(day, cooked, rating), weekly_feedback(plan_id)")
     .eq("user_id", user.id)
     .eq("week_start", toDateString(mondayOf()))
     .maybeSingle();
-  const mealsCount =
-    (planData as { plan_meals: { count: number }[] } | null)?.plan_meals?.[0]
-      ?.count ?? 0;
+  type WeekData = {
+    plan_meals: { day: number; cooked: boolean; rating: number | null }[];
+    weekly_feedback: { plan_id: string } | null;
+  };
+  const week = (planData as WeekData | null) ?? null;
+  const weekMeals = week?.plan_meals ?? [];
+  const mealsCount = weekMeals.length;
+  const cookedCount = weekMeals.filter((m) => m.cooked).length;
+  const likesCount = weekMeals.filter((m) => m.rating === 1).length;
+  const cookedDays = new Set(weekMeals.filter((m) => m.cooked).map((m) => m.day));
+  const checkinDone = Boolean(week?.weekly_feedback);
+
+  // Lifetime totals (RLS scopes both queries to this user).
+  const [{ count: totalWeeks }, { count: totalCooked }] = await Promise.all([
+    supabase.from("plans").select("id", { count: "exact", head: true }),
+    supabase
+      .from("plan_meals")
+      .select("id", { count: "exact", head: true })
+      .eq("cooked", true),
+  ]);
 
   const t = await getTranslations();
+  const weekStart = mondayOf();
+  const dayNarrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+  const dayLetters = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(weekStart);
+    d.setDate(d.getDate() + i);
+    return dayNarrow.format(d);
+  });
 
   // Real values only — no invented data. Missing → em dash.
   const age = profile?.birth_year
@@ -101,6 +127,87 @@ export default async function ProfilePage({ params }: LocaleParams) {
             <p className="mt-0.5 text-xs text-muted-foreground">
               🎯 {t("profile.calorieTarget")}
             </p>
+          </div>
+        </div>
+
+        {/* Cooking progress — real data from plan_meals */}
+        {mealsCount > 0 ? (
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <div className="flex items-center justify-between text-sm font-medium">
+              <span>
+                👨‍🍳 {t("profile.cookedOfMeals", { cooked: cookedCount, total: mealsCount })}
+              </span>
+              {likesCount > 0 ? (
+                <span className="tabular-nums text-muted-foreground">
+                  👍 {likesCount}
+                </span>
+              ) : null}
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+              <div
+                className="h-full rounded-full bg-primary transition-all duration-500"
+                style={{ width: `${mealsCount ? Math.round((cookedCount / mealsCount) * 100) : 0}%` }}
+              />
+            </div>
+            <div className="mt-3 flex justify-between" aria-label={t("profile.cookedDays")}>
+              {dayLetters.map((letter, day) => (
+                <span
+                  key={day}
+                  className={
+                    "flex size-8 items-center justify-center rounded-full text-xs font-medium uppercase transition-colors " +
+                    (cookedDays.has(day)
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted text-muted-foreground")
+                  }
+                >
+                  {letter}
+                </span>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </section>
+
+      {/* Lifetime progress */}
+      <section
+        className="animate-in fade-in slide-in-from-bottom-2 space-y-2"
+        style={{ animationDelay: "90ms", animationFillMode: "both" }}
+      >
+        <h2 className="px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          {t("profile.totalsSection")}
+        </h2>
+        <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="flex items-center gap-3 px-4 py-3">
+            <span className="text-lg" aria-hidden>📅</span>
+            <span className="flex-1 text-sm text-muted-foreground">
+              {t("profile.totalWeeks")}
+            </span>
+            <span className="text-sm font-medium tabular-nums">{totalWeeks ?? 0}</span>
+          </div>
+          <div className="flex items-center gap-3 px-4 py-3">
+            <span className="text-lg" aria-hidden>🍳</span>
+            <span className="flex-1 text-sm text-muted-foreground">
+              {t("profile.totalCooked")}
+            </span>
+            <span className="text-sm font-medium tabular-nums">{totalCooked ?? 0}</span>
+          </div>
+          <div className="flex items-center gap-3 px-4 py-3">
+            <span className="text-lg" aria-hidden>📝</span>
+            <span className="flex-1 text-sm text-muted-foreground">
+              {t("profile.checkinLabel")}
+            </span>
+            {checkinDone ? (
+              <span className="text-sm font-medium text-primary">
+                {t("profile.checkinDone")}
+              </span>
+            ) : (
+              <Link
+                href="/checkin"
+                className="text-sm font-medium text-coach underline underline-offset-2"
+              >
+                {t("profile.checkinPending")}
+              </Link>
+            )}
           </div>
         </div>
       </section>
